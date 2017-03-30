@@ -44,7 +44,7 @@ This is recommended as an introduction to the mechanics of opening a service to 
 
 == Approval
 |=======
-|PM|John Clingan|&#x2611;
+|PM|https://github.com/jclingan[John Clingan]|&#x2611;
 |DevExp|https://github.com/ALRubinger[Andrew Lee Rubinger]|&#x2611;
 |Vert.x|https://github.com/cescoffier[Clement Escoffier]|&#x2611;
 |WildFly Swarm|https://github.com/heiko-braun[Heiko Braun]|&#x2611;
