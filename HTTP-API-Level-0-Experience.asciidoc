@@ -1,5 +1,12 @@
 = HTTP API Level 0 Experience
 
+== Information
+[options="header"]
+|===============
+|ID|Short Name
+|`EXP100`|`http-api`
+|===============
+
 == User Problem
 User would like to open up an endpoint to expose a business operation over remote boundaries.
 
