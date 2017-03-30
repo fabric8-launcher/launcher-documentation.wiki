@@ -43,5 +43,16 @@ This is recommended as an introduction to the mechanics of opening a service to 
 === Boot-specific Acceptance Criteria
 
 == Approval
+|=======
+|PM|John Clingan|&#x2611;
+|DevExp|https://github.com/ALRubinger[Andrew Lee Rubinger]|&#x2611;
+|Vert.x|https://github.com/cescoffier[Clement Escoffier]|&#x2611;
+|WildFly Swarm|https://github.com/heiko-braun[Heiko Braun]|&#x2611;
+|Spring Boot|https://github.com/cmoulliard[Charles Moulliard]|&#x2611;
+|QE|https://github.com/tomason[Tomas Schlosser]|&#x2611;
+|Docs|https://github.com/rhoads-zach[Zach Rhoads]|&#x2611;
+|Architect|https://github.com/starksm64[Scott Stark]|&#x2610;
+|=======
+
 // unchecked = &#x2610;
 // checked = &#x2611;
