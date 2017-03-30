@@ -24,18 +24,17 @@ This is recommended as an introduction to the mechanics of opening a service to 
 == Acceptance Criteria
 
 
-Black box integration test, executed against the running application, validating the following actions:
+1. Black box integration test, executed against the running application, validating the following actions:
 
 * Client HTTP GET request to `$protocol://$hostname:$port/api/greeting` returns: `{ "content": "Hello, World!" }`
 * Client HTTP GET request to `$protocol://$hostname:$port/api/greeting?name=$name` returns: `{ "content": "Hello, $name!" }`
 
-Index Page located at `$protocol://$hostname:$port/` contains:
+2. Index Page located at `$protocol://$hostname:$port/` contains:
 
 * Experience description
 * Information about and pointers to relevant code powering the implementation being used
 * Instructions for a user to execute requests against the API to see the service working in action
 * Form to invoke the service and see the result, both for no-arg and name parameter invocations.
-
 
 === Vert.x-specific Acceptance Criteria
 
