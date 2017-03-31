@@ -1,0 +1,137 @@
+
+
+
+= CRUD JDBC Experience
+
+[options="header"]
+|====================================================================
+|ID     |Short Name
+|EXP101 |
+|====================================================================
+
+== User Problem
+User would like to implement a CRUD-API exposed over HTTP.
+
+== Concepts & Architectural Patterns 
+* HTTP API
+* CRUD
+* Database
+
+== Use Case
+
+The purpose of this experience is to demonstrate how a developer can quickly implement a _CRUD_ application using the Obsidian platform. The application is using a database to store the managed items. The API has been designed to be simple and intuitive. Additionally, this experience demonstrates how an application can locate and use a relational database.
+
+The experience is built upon an application to manage fruits. The user experience is delivered using a web page proposing the CRUD operations (create / retrieve / update and delete). The user can also use the service endpoint directly. 
+
+While this experience does not showcase a fully matured RESTful model (level 3), it uses HTTP verbs and status.
+
+=== Prerequisites
+* The user has accessed to an OpenShift instance, and is logged in (using `oc login …`)
+
+* The user has selected a project in which the application is going to be deployed. This project has been given the following permissions
++
+[source,options="nowrap"]
+----
+$ oc policy add-role-to-user admin ${USERNAME} -n $PROJECT_NAME
+$ oc policy add-role-to-user view -n ${NAME} -z default
+----
+
+* The user’s project has a PostGreSQL database installed (and running). The user has been given the credential (as OpenShift secrets). As example, creating the database can be done as follows:
++
+[source,options="nowrap"]
+----
+oc new-app \
+ -p POSTGRESQL_USER=luke \
+ -p POSTGRESQL_PASSWORD=secret \
+ -p POSTGRESQL_DATABASE=my_data \
+ -p DATABASE_SERVICE_NAME=my-database \
+ --name=my-database \
+ --template=postgresql-ephemeral 
+   Deploying secret can be done as follows:
+oc create -f credentials-secret.yml
+----
+
+=== Performing the Use Case
+
+. The user deploys the application using the deployment instructions.
++
+[source,options="nowrap"]
+----
+mvn fabric8:deploy -Popenshift
+----
+
+. The user can access the application using a web page provided by the application
+
+=== Details / Hints About Implementations
+
+* Each runtime decides how the database interactions are implemented. One can use JDBC while others can use JPA or an ORM. Each runtime decides what would be the best way.
+
+* Each runtime decides how the schema is going to be created.
+
+
+== Description
+This experience showcases simple database interaction in a Cloud environment. The example application exposes an HTTP API, which provides “CRUD” endpoints to manipulate data through Create, Read, Update, and Delete operations. The API consumes and provides JSON documents which contain information about the request to be processed and the response returned from the system.
+
+
+== Acceptance Criteria
+The API manages a set of “fruits”. A “fruit” has at least a name (“apple”) and an id (“1”). It may also contain other attributes.
+The used database is a PostGreSQL database exposed under the “my-database” service. The database name should be “my_data”. 
+
+.Black box integration test showing requests against endpoint returns responses as expected
+[]
+|====================================================================
+|GET /api/fruits with at least one fruit| List the fruits. Json Array containing names and ids:
+ [{“name”: “apple”, “id”: 1}]`|200 - OK with the list
+
+|GET /api/fruits with no fruits |Empty JSON array: `[]` |200 - OK with the empty list
+
+|POST /api/fruits |Create a new fruit. The payload is given in JSON. It must include the “name” but not the “id” |201 - OK with the fruit representation as JSON (name, id…)
+
+|POST /api/fruits - with illegal or empty payload |Does nothing - return an HTTP error |If the payload was JSON - 422 (for instance, if the id is set) If the payload was not JSON or empty 400
+
+|GET /api/fruits/:id |Returns the JSON for a single fruit: `{“name”: “apple”, “id”: 1}` |200 - OK with a single resource
+
+|PUT /api/fruits/:id with a valid id and payload |Edit the fruit. The name can be changed, or another attribute. The id cannot be changed |200 - OK with the updated representation
+
+|PUT /api/fruits/:id with an unknown ID |Does nothing - return an HTTP error |404 - Not found
+
+|PUT /api/fruits/:id with a valid id but illegal payload |Does nothing - return an HTTP error |If the payload was JSON - 422, for example if the name if missing. If the payload was not JSON or empty 400
+
+|DELETE /api/fruits/:id with a valid id |Delete the fruits |204 - No Content
+
+|DELETE /api/fruits/:id with an invalid id |Does nothing - return an HTTP error | 404 - Not Found
+|====================================================================
+
+All other requests on /api/* are rejected (Bad Request 400, or Not Found 404). Response containing error (not 2.x) should also contain a JSON document:
+
+[source,options="nowrap"]
+----
+{
+    “error”: “some description for human”,
+    “code”: “an optional code for robot”
+}
+----
+
+=== Vert.x-specific Acceptance Criteria
+
+=== Swarm-specific Acceptance Criteria
+
+=== SpringBoot-specific Acceptance Criteria
+
+== Approval
+
+
+|=======
+|Coordination Owner|https://github.com/cescoffier[Clement Escoffier]|&#x2611;
+|PM|https://github.com/jclingan[John Clingan]|&#x2611;
+|Vert.x|https://github.com/cescoffier[Clement Escoffier]|&#x2611;
+|WildFly Swarm|https://github.com/heiko-braun[Heiko Braun]|&#x2611;
+|Spring Boot|https://github.com/cmoulliard[Charles Moulliard]|&#x2611;
+|QE|https://github.com/tomason[Tomas Schlosser]|&#x2610;
+|Docs|https://github.com/inoxx03[Stefan Sitani]|&#x2610;
+|DevExp|https://github.com/ALRubinger[Andrew Lee Rubinger]|&#x2611;
+|Architect|https://github.com/starksm64[Scott Stark]|&#x2610;
+|=======
+
+// unchecked = &#x2610;
+// checked = &#x2611;
