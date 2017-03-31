@@ -128,7 +128,7 @@ All other requests on /api/* are rejected (Bad Request 400, or Not Found 404). R
 |WildFly Swarm|https://github.com/heiko-braun[Heiko Braun]|&#x2611;
 |Spring Boot|https://github.com/cmoulliard[Charles Moulliard]|&#x2611;
 |QE|https://github.com/tomason[Tomas Schlosser]|&#x2610;
-|Docs|https://github.com/inoxx03[Stefan Sitani]|&#x2610;
+|Docs|https://github.com/inoxx03[Stefan Sitani]|&#x2611;
 |DevExp|https://github.com/ALRubinger[Andrew Lee Rubinger]|&#x2611;
 |Architect|https://github.com/starksm64[Scott Stark]|&#x2610;
 |=======
