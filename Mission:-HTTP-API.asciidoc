@@ -4,7 +4,7 @@
 [options="header"]
 |===============
 |ID|Short Name
-|`EXP100`|`http-api`
+|`100`|`http-api`
 |===============
 
 == User Problem
