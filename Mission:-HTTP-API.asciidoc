@@ -1,4 +1,4 @@
-= HTTP API Level 0 Experience
+= Mission: HTTP API
 
 == Information
 [options="header"]
@@ -13,6 +13,7 @@ User would like to open up an endpoint to expose a business operation over remot
 == Concepts and Architectural Patterns
 
 * HTTP API
+* REST
 * link:https://martinfowler.com/articles/richardsonMaturityModel.html[Richardson Maturity Model Level 0]
 
 == Use Case
@@ -22,7 +23,7 @@ User would like to open up an endpoint to expose a business operation over remot
 . Response returned is in JSON format with a payload of “Hello, $name!”, noting the name parameter passed into the request.
 
 == Description
-This Experience showcases a basic mapping of a business operation to a remote endpoint.  By taking this approach, clients leverage the HTTP protocol as a transport mechanism to call upon services.  Application engineers define their APIs using a broad interpretation of REST fundamentals, encouraging freedom in design and quick prototyping.
+This Mission showcases a basic mapping of a business operation to a remote endpoint.  By taking this approach, clients leverage the HTTP protocol as a transport mechanism to call upon services.  Application engineers define their APIs using a broad interpretation of REST fundamentals, encouraging freedom in design and quick prototyping.
 
 As an application or service matures, this approach may not scale as desired to properly support clean API design or use cases involving database interactions.  Any operations involving shared, mutable state will have to be integrated with an appropriate backing datastore; all requests here will be scoped only to the container servicing the request, and there is no guarantee that subsequent requests will be served by the same container.
 
@@ -38,7 +39,7 @@ This is recommended as an introduction to the mechanics of opening a service to 
 
 2. Index Page located at `$protocol://$hostname:$port/` contains:
 
-* Experience description
+* Mission description
 * Information about and pointers to relevant code powering the implementation being used
 * Instructions for a user to execute requests against the API to see the service working in action
 * Form to invoke the service and see the result, both for no-arg and name parameter invocations.
