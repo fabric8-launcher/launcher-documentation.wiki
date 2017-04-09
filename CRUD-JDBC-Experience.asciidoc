@@ -87,7 +87,7 @@ The used database is a PostGreSQL database exposed under the “my-database” s
 
 |POST /api/fruits |Create a new fruit. The payload is given in JSON. It must include the “name” but not the “id” |201 - OK with the fruit representation as JSON (name, id…)
 
-|POST /api/fruits - with illegal or empty payload |Does nothing - return an HTTP error |If the payload was JSON - 422 (for instance, if the id is set) If the payload was not JSON or empty 400
+|POST /api/fruits - with illegal or empty payload |Does nothing - return an HTTP error |If the payload was JSON - 422 (for instance, if the id is set) If the payload was not JSON or empty 415
 
 |GET /api/fruits/:id |Returns the JSON for a single fruit: `{“name”: “apple”, “id”: 1}` |200 - OK with a single resource
 
@@ -95,14 +95,16 @@ The used database is a PostGreSQL database exposed under the “my-database” s
 
 |PUT /api/fruits/:id with an unknown ID |Does nothing - return an HTTP error |404 - Not found
 
-|PUT /api/fruits/:id with a valid id but illegal payload |Does nothing - return an HTTP error |If the payload was JSON - 422, for example if the name if missing. If the payload was not JSON or empty 400
+|PUT /api/fruits/:id with a valid id but illegal payload |Does nothing - return an HTTP error |If the payload was JSON - 422, for example if the name if missing. If the payload was not JSON or empty 415
 
 |DELETE /api/fruits/:id with a valid id |Delete the fruits |204 - No Content
 
 |DELETE /api/fruits/:id with an invalid id |Does nothing - return an HTTP error | 404 - Not Found
 |====================================================================
 
-All other requests on /api/* are rejected (Bad Request 400, or Not Found 404). Response containing error (not 2.x) should also contain a JSON document:
+All other requests on /api/* are rejected (Bad Request 400, or Not Found 404). 
+
+**Optional:** Response containing error (not 2xx) should also contain a JSON document:
 
 [source,options="nowrap"]
 ----
@@ -127,10 +129,10 @@ All other requests on /api/* are rejected (Bad Request 400, or Not Found 404). R
 |Vert.x|https://github.com/cescoffier[Clement Escoffier]|&#x2611;
 |WildFly Swarm|https://github.com/heiko-braun[Heiko Braun]|&#x2611;
 |Spring Boot|https://github.com/cmoulliard[Charles Moulliard]|&#x2611;
-|QE|https://github.com/tomason[Tomas Schlosser]|&#x2610;
+|QE|https://github.com/tomason[Tomas Schlosser]|&#x2611;
 |Docs|https://github.com/inoxx03[Stefan Sitani]|&#x2611;
 |DevExp|https://github.com/ALRubinger[Andrew Lee Rubinger]|&#x2611;
-|Architect|https://github.com/starksm64[Scott Stark]|&#x2610;
+|Architect|https://github.com/starksm64[Scott Stark]|&#x2611;
 |=======
 
 // unchecked = &#x2610;
