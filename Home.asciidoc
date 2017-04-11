@@ -1,0 +1,16 @@
+Welcome to the documentation wiki!
+
+[options="header"]
+|====================================================================
+|Mission          |Status
+|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-HTTP-API[HTTP API] | Under Development
+|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-CRUD-(JDBC)[CRUD]  | Under Development
+|====================================================================
+
+
+.Status
+* Blocking under Mission finalization
+* Ready for Developer
+* Under Development
+* Ready for QE
+* Maintenance
