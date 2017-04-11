@@ -1,11 +1,12 @@
 = Mission Name
-:toc:
 
 [options="header"]
 |=== 
 |ID | Short Name
 |EXP000 |
 |===
+
+:toc:
 
 == Description
 _A high-level description of what the mission enables the developer to do. This section describes the concepts and patterns implemented in the mission and includes some detail on how these patterns work together, as well as some information about the benefits or trade-offs of the implementations in question_
