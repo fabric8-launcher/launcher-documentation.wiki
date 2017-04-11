@@ -35,7 +35,7 @@ _A detailed description of the use case, including CLI command examples_
 |=======
 |PM|https://github.com/name[Name]|&#x2611;
 |DevExp|https://github.com/name[Name]|&#x2611;
-|Vert.x|https:https://github.com/name[Name]|&#x2611;
+|Vert.x|https://github.com/name[Name]|&#x2611;
 |WildFly Swarm|https://github.com/name[Name]|&#x2611;
 |Spring Boot|https://github.com/name[Name]|&#x2611;
 |QE|https://github.com/name[Name]|&#x2611;
