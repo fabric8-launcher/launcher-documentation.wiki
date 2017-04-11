@@ -2,9 +2,9 @@ Welcome to the documentation wiki!
 
 [options="header"]
 |====================================================================
-|Mission          |Status
-|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-HTTP-API[HTTP API] | Under Development
-|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-CRUD-(JDBC)[CRUD]  | Under Development
+|Mission          |Status      |Vert.x Status     |Spring Boot Status     |WildFly Swarm Status
+|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-HTTP-API[HTTP API] | Under Development | Released | Released | Released
+|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-CRUD-(JDBC)[CRUD]  | Under Development | Released | Released | In Development
 |====================================================================
 
 
@@ -14,3 +14,8 @@ Welcome to the documentation wiki!
 * Under Development
 * Ready for QE
 * Maintenance
+
+.Runtime Status
+* In Development
+* Released
+* In Maintenance
