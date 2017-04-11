@@ -9,6 +9,9 @@
 |EXP101 |
 |====================================================================
 
+== Description
+This experience showcases simple database interaction in a Cloud environment. The example application exposes an HTTP API, which provides “CRUD” endpoints to manipulate data through Create, Read, Update, and Delete operations. The API consumes and provides JSON documents which contain information about the request to be processed and the response returned from the system.
+
 == User Problem
 User would like to implement a CRUD-API exposed over HTTP.
 
@@ -67,11 +70,6 @@ mvn fabric8:deploy -Popenshift
 * Each runtime decides how the database interactions are implemented. One can use JDBC while others can use JPA or an ORM. Each runtime decides what would be the best way.
 
 * Each runtime decides how the schema is going to be created.
-
-
-== Description
-This experience showcases simple database interaction in a Cloud environment. The example application exposes an HTTP API, which provides “CRUD” endpoints to manipulate data through Create, Read, Update, and Delete operations. The API consumes and provides JSON documents which contain information about the request to be processed and the response returned from the system.
-
 
 == Acceptance Criteria
 The API manages a set of “fruits”. A “fruit” has at least a name (“apple”) and an id (“1”). It may also contain other attributes.
