@@ -100,14 +100,14 @@ https://github.com/fabric8io/kubernetes-client/issues/709
 
 == Approval
 |=======
-|PM|https://github.com/<username>[John Clingan]|&#x2610;
-|DevExp|https://github.com/<username>[Andrew Lee Rubinger]|&#x2611;
-|Vert.x|https://github.com/<usernname>[Name]|&#x2611;
-|WildFly Swarm|https://github.com/<username>[Name]|&#x2611;
-|Spring Boot|https://github.com/<username>[Name]|&#x2611;
-|QE|https://github.com/<username>[Name]|&#x2611;
-|Docs|https://github.com/<username>[Name]|&#x2611;
-|Architect|https://github.com/<username>[Name]|&#x2610;
+|PM|https://github.com/jclingan[John Clingan]|&#x2610;
+|DevExp|https://github.com/alrubinger[Andrew Lee Rubinger]|&#x2611;
+|Vert.x|https://github.com/cescoffier[Clement Escoffier]|&#x2611;
+|WildFly Swarm|https://github.com/kenfinnigan[Ken Finnigan]|&#x2611;
+|Spring Boot|https://github.com/cmoulliard[Charles Moulliard]|&#x2611;
+|QE|https://github.com/tomason[Tomas Schlosser]|&#x2611;
+|Docs|https://github.com/<username>[Name]|&#x2610;
+|Architect|https://github.com/starksm64[Scott Stark]|&#x2611;
 |=======
 
 // unchecked = &#x2610;
