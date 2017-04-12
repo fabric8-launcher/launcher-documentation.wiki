@@ -5,7 +5,7 @@ Welcome to the documentation wiki!
 |Mission          |Status      |Vert.x Status     |Spring Boot Status     |WildFly Swarm Status
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-HTTP-API[HTTP API] | Under Development | Released | Released | Released
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-CRUD-(JDBC)[CRUD]  | Under Development | Released | Released | In Development
-|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-ConfigMap[ConfigMap]|||
+|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-ConfigMap[ConfigMap]||||
 |====================================================================
 
 
