@@ -4,7 +4,7 @@
 [options="header"]
 |=== 
 |ID | Short Name
-|EXP102 | configmap
+|`102` | `configmap`
 |===
 
 == Description
@@ -100,8 +100,8 @@ https://github.com/fabric8io/kubernetes-client/issues/709
 
 == Approval
 |=======
-|PM|https://github.com/<username>[Name]|&#x2611;
-|DevExp|https://github.com/<username>[Name]|&#x2611;
+|PM|https://github.com/<username>[Name]|&#x2610;
+|DevExp|https://github.com/<username>[]|&#x2611;
 |Vert.x|https://github.com/<usernname>[Name]|&#x2611;
 |WildFly Swarm|https://github.com/<username>[Name]|&#x2611;
 |Spring Boot|https://github.com/<username>[Name]|&#x2611;
