@@ -81,7 +81,7 @@ Step 2 is not required as fabric8-maven-plugin creates this using Spring Cloud K
 
 == Integration Requirements
 The runtimes need to support the following integration requirements:
-+
+
 * Ability to read from external configuration sources during the runtime bootstrap
 * Support for yaml syntax in configuration sources
 
@@ -106,7 +106,7 @@ https://github.com/fabric8io/kubernetes-client/issues/709
 |WildFly Swarm|https://github.com/kenfinnigan[Ken Finnigan]|&#x2611;
 |Spring Boot|https://github.com/cmoulliard[Charles Moulliard]|&#x2611;
 |QE|https://github.com/tomason[Tomas Schlosser]|&#x2611;
-|Docs|https://github.com/<username>[Name]|&#x2610;
+|Docs|https://github.com/<username>[Name]|&#x2611;
 |Architect|https://github.com/starksm64[Scott Stark]|&#x2611;
 |=======
 
