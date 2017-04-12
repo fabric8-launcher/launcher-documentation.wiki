@@ -4,7 +4,7 @@
 [options="header"]
 |=== 
 |ID | Short Name
-|EXP102 | ConfigMap
+|EXP102 | configmap
 |===
 
 == Description
