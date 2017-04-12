@@ -34,14 +34,14 @@ _A detailed description of the use case, including CLI command examples_
 
 == Approval
 |=======
-|PM|https://github.com/<name>[]|&#x2611;
-|DevExp|https://github.com/<name>[]|&#x2611;
-|Vert.x|https://github.com/<name>[]|&#x2611;
-|WildFly Swarm|https://github.com/<name>[]|&#x2611;
-|Spring Boot|https://github.com/<name>[]|&#x2611;
-|QE|https://github.com/<name>[]|&#x2611;
-|Docs|https://github.com/<name>[]|&#x2611;
-|Architect|https://github.com/<name>[]|&#x2610;
+|PM|https://github.com/<username>[Name]|&#x2611;
+|DevExp|https://github.com/<username>[Name]|&#x2611;
+|Vert.x|https://github.com/<usernname>[Name]|&#x2611;
+|WildFly Swarm|https://github.com/<username>[Name]|&#x2611;
+|Spring Boot|https://github.com/<username>[Name]|&#x2611;
+|QE|https://github.com/<username>[Name]|&#x2611;
+|Docs|https://github.com/<username>[Name]|&#x2611;
+|Architect|https://github.com/<username>[Name]|&#x2610;
 |=======
 
 // unchecked = &#x2610;
