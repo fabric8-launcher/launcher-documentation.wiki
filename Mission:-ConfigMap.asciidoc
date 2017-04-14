@@ -100,7 +100,7 @@ https://github.com/fabric8io/kubernetes-client/issues/709
 
 == Approval
 |=======
-|PM|https://github.com/jclingan[John Clingan]|&#x2610;
+|PM|https://github.com/jclingan[John Clingan]|&#x2611;
 |DevExp|https://github.com/alrubinger[Andrew Lee Rubinger]|&#x2611;
 |Vert.x|https://github.com/cescoffier[Clement Escoffier]|&#x2611;
 |WildFly Swarm|https://github.com/kenfinnigan[Ken Finnigan]|&#x2611;
