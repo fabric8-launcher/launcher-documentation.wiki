@@ -6,7 +6,7 @@ Welcome to the documentation wiki!
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-HTTP-API[HTTP API] | Under Development | Released | Released | Released
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-CRUD-(JDBC)[CRUD]  | Under Development | Released | Released | Released
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-ConfigMap[ConfigMap]| Under Development | In Development| In Development | In Development
-|Health Check| Under Development | In Development| In Development | In Development
+|Health Check| Under Development | In Development| In Development | Released
 |====================================================================
 
 
