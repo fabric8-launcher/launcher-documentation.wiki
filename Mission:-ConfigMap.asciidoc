@@ -106,7 +106,7 @@ https://github.com/fabric8io/kubernetes-client/issues/709
 |WildFly Swarm|https://github.com/kenfinnigan[Ken Finnigan]|&#x2611;
 |Spring Boot|https://github.com/cmoulliard[Charles Moulliard]|&#x2611;
 |QE|https://github.com/tomason[Tomas Schlosser]|&#x2611;
-|Docs|https://github.com/<username>[Name]|&#x2611;
+|Docs|Awaiting Signoff|&#x2610;
 |Architect|https://github.com/starksm64[Scott Stark]|&#x2611;
 |=======
 
