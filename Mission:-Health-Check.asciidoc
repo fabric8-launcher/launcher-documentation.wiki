@@ -37,86 +37,93 @@ The runtime (SpringBoot, Swarm, Vert.x) provides the code or the jar file contai
 The use case starts when the application has been deployed into OpenShift.
 The user can access the application using a web page provided by the application
 where the following scenario will be proposed:
-. Click on the _greeting service_ button to call `api/greeting`
-. Verify that a JSON response message is received:
 
+. Click on the _greeting service_ button to call `api/greeting`
++
+. Verify that a JSON response message is received:
++
 [source,json]
 --      
 {"content": "Hello, World!"}
 --
-
++
 . Click on the button `/api/killme` and wait till you will get a response timeout message displayed.
++
 . Click again on the greeting service button.
++
 . Verify that you will now get a HTTP `503` response which means that the service has been removed by Kubernetes as the pod is killed and readiness probe can’t reply.
++
 . Wait a sufficient amount of time to let the time to Kubernetes to detect that the pod is killed to recreate a new one. This value corresponds to the parameter “periodSeconds”.
++
 . Click the /api/greeting button again.
++
 . Verify that a JSON response message is received as expected
      {"content": "Hello, World!"}
 
 .Alternate scenario
 
 . Open a Unix/Windows Terminal
- 
++
 . Retrieve the URL address of the route exposing the service /api/greeting from the OpenShift web console, or by using the OpenShift `oc` client and the command  
-
++
 [source,bash]
 --
 oc get route/${artifactId}
 --
-
++
 . Call the greeting service using the curl client with the command
-
++
 [source,bash]
 --
 curl http://<HOST_PORT_ADDRESS>/api/greeting
 --
-
++
 . Verify that t a JSON response message is received
-
++
 [source,bash]
 --
 {"content": "Hello, World!"}
 --
-
++
 . Issue another curl request in order to call the HTTP endpoint responsible to kill the server (or make the response time of the server longer than the probe value expected).
-
++
 [source,bash]
 --
 curl http://<HOST_PORT_ADDRESS>/api/killme
 --
-
++
 . Call the REST endpoint exposing the greeting service to verify that you will now get a HTTP 503 response which means that the service has been removed by Kubernetes as the pod is killed and readiness probe can’t reply.
-
++
 . Wait a sufficient amount of time to let the time to Kubernetes to detect that the pod is killed to recreate a new one. This value corresponds to the parameter “periodSeconds”
-
++
 . Call the greeting service using the curl client and the following request
-
++
 [source,bash]
 --
 curl http://<HOST_PORT_ADDRESS>/api/greeting
 --
-
++
 . Verify that a JSON response message is received as expected
-
++
 [source,bash]
 --
 {"content": "Hello, World!"}
 --
-
-. Call the /health endpoint to get a HTTP 200 response but also the status of the health endpoint  {"status":"UP"}
-
++
+. Call the `/health` endpoint to get a HTTP `200` response but also the status of the health endpoint  {"status":"UP"}
++
 [source,bash]
 --
 curl http://<HOST_PORT_ADDRESS>/health 
 --
-
++
 [NOTE]
 --
-The steps 1. to 10. doesn’t render visually what happens behind the scenes when Kubernetes triggers if the pod is ready/alive, remove the endpoint from the Kubernetes API gateway and recreate it. 
+The steps 1. to 10. don’t render visually what happens behind the scenes when Kubernetes triggers if the pod is ready/alive, remove the endpoint from the Kubernetes API gateway and recreate it. 
 --
-
++
 A more dynamic approach could be developed to include a video like this one: https://www.dropbox.com/s/j5747pwkzfj5o7m/kube-liveness-readiness.mov?dl=0 
-
++
 with the step-by-step instructions as described previously.
 
 == Acceptance Criteria
@@ -142,7 +149,7 @@ Health Check, Readiness, Liveness
 The use case will consist of:
 
 Develop a HTTP application which expose 3 endpoints; a `/api/greeting`, `/health` and a `/api/killme`. The greeting endpoint will return a json Hello World message while the `killme` endpoint will be used to stop the server.
-Create a `deployment.yaml` file under the directory `src/main/fabric8`. It will contain the definition of the readiness & liveness probes. They both will setup the endpoint `/health` under the port `8080`. The initial delay like the period & threshold will be defined as such
+Create a `deployment.yaml` file under the directory `src/main/fabric8`. It will contain the definition of the readiness & liveness probes. They both will setup the endpoint `/health` under the port `8080`. The initial delay like the period & threshold will be defined as follows:
 
 [source]
 --
