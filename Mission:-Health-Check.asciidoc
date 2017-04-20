@@ -92,7 +92,7 @@ curl http://<HOST_PORT_ADDRESS>/api/greeting
 curl http://<HOST_PORT_ADDRESS>/api/killme
 --
 +
-. Call the REST endpoint exposing the greeting service to verify that you will now get a HTTP 503 response which means that the service has been removed by Kubernetes as the pod is killed and readiness probe can’t reply.
+. Call the REST endpoint exposing the greeting service to verify that you will now get a HTTP `503` response which means that the service has been removed by Kubernetes as the pod is killed and readiness probe can’t reply.
 +
 . Wait a sufficient amount of time to let the time to Kubernetes to detect that the pod is killed to recreate a new one. This value corresponds to the parameter “periodSeconds”
 +
@@ -180,14 +180,15 @@ readinessProbe:
 
 == Approval
 |=======
-|PM|https://github.com/<username>[Name]|&#x2611;
-|DevExp|https://github.com/<username>[Name]|&#x2611;
-|Vert.x|https://github.com/<usernname>[Name]|&#x2611;
-|WildFly Swarm|https://github.com/<username>[Name]|&#x2611;
-|Spring Boot|https://github.com/<username>[Name]|&#x2611;
-|QE|https://github.com/<username>[Name]|&#x2611;
-|Docs|https://github.com/<username>[Name]|&#x2611;
-|Architect|https://github.com/<username>[Name]|&#x2610;
+|PM|https://github.com/<username>[Charles Moulliard]|&#x2611;
+|DevExp|https://github.com/<username>[John Clingan]|&#x2611;
+|Vert.x|https://github.com/cescoffier[Clement Escoffier (Pending tuning of the right times to make user experience acceptable)]|&#x2611;
+|WildFly Swarm|https://github.com/<username>[Heiko Braun Heiko Braun (Pending my comment on the /health protocol)]|&#x2611;
+|Spring Boot|https://github.com/<username>[Charles Moulliard]|&#x2611;
+|QE|https://github.com/<username>[Ladislav Thon]|&#x2611;
+|Docs|https://github.com/<username>[Name]|&#x2610;
+|DevExp|https://github.com/<username>[Andrew Lee Rubinger]|&#x2611;
+|Architect|https://github.com/starksm64[Scott Stark]|&#x2611;
 |=======
 
 // unchecked = &#x2610;
