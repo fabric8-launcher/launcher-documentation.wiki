@@ -1,0 +1,67 @@
+= Mission: Documentation Site
+:toc:
+
+[options="header"]
+|=== 
+|ID | Short Name
+|`110` | `docs`
+|===
+
+== Description
+This mission provides a quick and easy way to create documentation or any static site and serve it up using Openshift.io. It allows users to write documentation using link:http://asciidoctor.org/docs/what-is-asciidoc/[AsciiDoc], convert it to HTML, and host it as a static site using a microservice runtime.
+
+Using AsciiDoc and Openshift.io to create a statically hosted site, such as a documentation site, as a microservice allows you to rapidly make changes while keeping your content in a portable, reusable format.
+
+== User Problem
+User would like to create a static HTML site.
+
+== Concepts and Architectural Patterns
+* HTML
+* AsciiDoc
+
+== Prerequisites
+* link:http://asciidoctor.org/docs/what-is-asciidoc/[What is AsciiDoc?]
+
+== Use Case
+. User navigates to `/docs/` using a web browser.
+. User navigates to `/docs/getting-started.html` using a web browser.
+. User updates content in `docs/getting-started/master.adoc` and pushes changes.
+. User navigates to `/docs/getting-started.html` using a web browser to see updates.
+. User adds a new page called `test-page`.
++
+[source,bash,options="nowrap",subs="attributes+"]
+----
+$ scripts/addGuide.sh test-page
+----
+. User push changes.
+. User navigates to `/docs/test-page.html` using a web browser.
+
+== Acceptance Criteria
+
+=== Vert.x-specific Acceptance Criteria
+
+=== Swarm-specific Acceptance Criteria
+
+=== Boot-specific Acceptance Criteria
+
+== Integration Requirements
+
+== Tags
+
+== Notes
+
+
+== Approval
+|=======
+|PM|https://github.com/<username>[Name]|&#x2610;
+|DevExp|https://github.com/<username>[Name]|&#x2610;
+|Vert.x|https://github.com/<usernname>[Name]|&#x2610;
+|WildFly Swarm|https://github.com/<username>[Name]|&#x2610;
+|Spring Boot|https://github.com/<username>[Name]|&#x2610;
+|QE|https://github.com/<username>[Name]|&#x2610;
+|Docs|https://github.com/<username>[Name]|&#x2610;
+|Architect|https://github.com/<username>[Name]|&#x2610;
+|=======
+
+// unchecked = &#x2610;
+// checked = &#x2611;
