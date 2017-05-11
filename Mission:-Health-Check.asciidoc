@@ -186,7 +186,7 @@ readinessProbe:
 |WildFly Swarm|https://github.com/<username>[Heiko Braun Heiko Braun (Pending my comment on the /health protocol)]|&#x2611;
 |Spring Boot|https://github.com/<username>[Charles Moulliard]|&#x2611;
 |QE|https://github.com/<username>[Ladislav Thon]|&#x2611;
-|Docs|https://github.com/<username>[Name]|&#x2610;
+|Docs|https://github.com/rhoads-zach[Zach Rhoads]|&#x2611;
 |DevExp|https://github.com/<username>[Andrew Lee Rubinger]|&#x2611;
 |Architect|https://github.com/starksm64[Scott Stark]|&#x2611;
 |=======
