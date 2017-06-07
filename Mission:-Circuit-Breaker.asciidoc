@@ -8,7 +8,7 @@
 |===
 
 == Description
-The purpose of this Mission is to demonstrate how circuit breaker works when some service fails or is unavailable.
+The purpose of this Mission is to demonstrate how the circuit breaker works when a service fails or becomes unavailable.
 
 To demonstrate this behavior, we will configure a /api/greeting HTTP endpoint which is called by the client to get a personalized greeting. This greeting endpoint then issues a request to a name service, which is hidden behind the /api/name HTTP endpoint. If this name service is fully functional, we get back service’s “World” response (or some other name), otherwise circuit breaker should get the name from the fallback option (a defined fallback method, e.g. could be simple “Fallback”).
 
