@@ -19,7 +19,7 @@ This should transition the circuit breaker to go to “open” state. We can the
 We should also be able to query the current state of the name service’s circuit breaker state -- via another /api/cb-state HTTP endpoint or some other technology (e.g. web socket). This can / should be nicely visualised in the entry HTML page (index.html).
 
 == User Problem
-Implementing a Circuit Breaker and fallback mechanism for Microservice-bsed 
+Implementing a Circuit Breaker and fallback mechanism for Microservice applications
 
 The Circuit Breaker pattern provides a generic mechanism for quickly and easily reporting whether or not a service is functioning properly. This allows a service to report information about a failure and decide whether to quickly fail or simply degrade gracefully instead of failing.
 
