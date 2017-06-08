@@ -1,7 +1,7 @@
 
 
 
-= Mission: CRUD
+= Mission: Relational Database Backend
 :toc:
 
 [options="header"]
@@ -20,6 +20,8 @@ User would like to implement a CRUD-API exposed over HTTP.
 * HTTP API
 * CRUD
 * Database
+* RDBMS
+* SQL database
 
 == Use Case
 
