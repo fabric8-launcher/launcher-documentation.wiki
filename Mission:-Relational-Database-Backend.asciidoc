@@ -14,7 +14,7 @@
 This experience showcases simple database interaction in a Cloud environment. The example application exposes an HTTP API, which provides “CRUD” endpoints to manipulate data through Create, Read, Update, and Delete operations. The API consumes and provides JSON documents which contain information about the request to be processed and the response returned from the system.
 
 == User Problem
-User would like to implement a CRUD-API exposed over HTTP.
+User would like to implement a relational (or SQL) database API connection with endpoints exposed over HTTP.
 
 == Concepts & Architectural Patterns 
 * HTTP API
