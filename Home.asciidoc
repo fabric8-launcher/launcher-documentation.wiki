@@ -4,7 +4,7 @@ Welcome to the documentation wiki!
 |====================================================================
 |Mission          |Status      |Vert.x Status     |Spring Boot Status     |WildFly Swarm Status
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-HTTP-API[HTTP API] | Maintenance | Released | Released | Released
-|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-CRUD-(JDBC)[CRUD]  | Maintenance | Released | Released | Released
+|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-CRUD-(JDBC)[Relational Database Backend]  | Maintenance | Released | Released | Released
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-ConfigMap[ConfigMap]| Maintenance | Released| Released | Released
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Health-Check[Health Check]| Maintenance | Released| Released | Released
 |Secured SSO|Under Development|In Development|In Development|In Development
