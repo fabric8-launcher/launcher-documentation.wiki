@@ -7,7 +7,7 @@ Welcome to the documentation wiki!
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-CRUD-(JDBC)[Relational Database Backend]  | Maintenance | Released | Released | Released
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-ConfigMap[ConfigMap]| Maintenance | Released| Released | Released
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Health-Check[Health Check]| Maintenance | Released| Released | Released
-|Secured SSO|Under Development|In Development|In Development|In Development
+|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Secured-SSO[Secured SSO] |Under Development|In Development|In Development|In Development
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Documentation-Site[Documentation Site] | Ready for Developer|In Development|In Development|In Development
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Circuit-Breaker[Circuit Breaker]|Blocking under Mission finalization|In Development|In Development|In Development
 |====================================================================
