@@ -47,6 +47,7 @@ More specifically:
 
 |`java -jar target/sso-client.jar -app <APP>`
  Where `<APP>` is one of the following:
+
 * secured-springboot-rest
 * secured-swarm-rest
 * secured-vertx-rest | A greeting with the name “World!” as a JSON object containing and id and content are returned:
