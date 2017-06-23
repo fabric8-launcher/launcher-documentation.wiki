@@ -45,9 +45,13 @@ The `redhat-sso` needs to be deployed following the instructions in any of the s
 More specifically:
 |===
 
-^a|`java -jar target/sso-client.jar -app <APP>` Where `<APP>` is one of the following: * `secured-springboot-rest`
-* `secured-swarm-rest`
-* `secured-vertx-rest` | A greeting with the name “World!” as a JSON object containing and id and content are returned:
+|`java -jar target/sso-client.jar -app <APP>` Where `<APP>` is one of the following: 
+
+- `secured-springboot-rest`
+
+- `secured-swarm-rest`
+
+- `secured-vertx-rest` | A greeting with the name “World!” as a JSON object containing and id and content are returned:
 {“id”: 1, “content”, “Hello, World!”, ...} The id value should increment by 1 on each request.|`200` - OK with the JSON payload
 
 |`java -jar target/sso-client.jar -app <APP> --from myname`|A greeting with the name “myname” as a JSON object containing and id and content are returned:
