@@ -1,26 +1,27 @@
 WARNING: This section is currently under construction. We apologize for the inconvenience:) .
 
-= Mission Name
+= Secured HTTP API
 :toc:
 
 [options="header"]
 |=== 
 |ID | Short Name
-|`000` | `foo`
+|`103` | `secured`
 |===
 
 == Description
 _A high-level description of what the mission enables the developer to do. This section describes the concepts and patterns implemented in the mission and includes some detail on how these patterns work together, as well as some information about the benefits or trade-offs of the implementations in question_
 
 == User Problem
-_A short, high-level description of the intended purpose that could be achieved as part of the mission_
+A REST service should be secured using Red Hat Single Sign-on and accessible by JWT formatted bearer tokens that authorize user access on a per resource basis. A client of the services will obtain a token for access by authenticating to the RH SSO server in what is known as a link:https://tools.ietf.org/html/draft-ietf-oauth-v2-31#section-4.3[Resource Owner Password Credentials Grant].
 
 == Concepts and Architectural Patterns
-_A list of concepts, technologies and patterns applied or implemented in the mission._
-_Should be formatted as a bulleted list._
+* OAuth2
+* Single Sign-on
+* JWT bearer tokens
 
 == Prerequisites
-_List any action that needs to be performed before the user can start working with the booster. This include configuration changes, installing additional components or dependencies (if required), deploying applications that are required for the booster application to work (such as deploying a database to the OpenShift project where the CRUD HTTP API will be deployed), etc._
+The `redhat-sso` needs to be deployed following the instructions in any of the secured REST application `sso` project subfolders. This include a master Realm with a user “alice” assigned a password with the value `password` that has been given a client secret and role mappings sufficient to access the desired endpoints. The services are deployed with the RH SSO adaptor configured to allow access via appropriately signed bearer tokens issued by the RH SSO server.
 
 == Use Case
 _A detailed description of the use case, including CLI command examples_  
