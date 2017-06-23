@@ -40,17 +40,17 @@ The user is authenticated and authorized via validation of the token.
 
 === Vert.x-specific Acceptance Criteria
 `java -jar target/sso-client.jar --app secured-vertx-rest ...`
-Produces a `200` result with the expected JSON payload.
+produces a `200` result with the expected JSON payload.
 
 
 === Swarm-specific Acceptance Criteria
 `java -jar target/sso-client.jar --app secured-swarm-rest ...`
-Produces a `200` result with the expected JSON payload.
+produces a `200` result with the expected JSON payload.
 
 
 === Spring Boot-specific Acceptance Criteria
 `java -jar target/sso-client.jar --app secured-springboot-rest ...`
-Produces a `200` result with the expected JSON payload.
+produces a `200` result with the expected JSON payload.
 
 
 == Integration Requirements
