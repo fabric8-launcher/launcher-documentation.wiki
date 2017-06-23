@@ -86,14 +86,15 @@ produces a `200` result with the expected JSON payload.
 
 == Approval
 |=======
-|PM|https://github.com/<username>[Name]|&#x2611;
-|DevExp|https://github.com/<username>[Name]|&#x2611;
-|Vert.x|https://github.com/<usernname>[Name]|&#x2611;
-|WildFly Swarm|https://github.com/<username>[Name]|&#x2611;
-|Spring Boot|https://github.com/<username>[Name]|&#x2611;
-|QE|https://github.com/<username>[Name]|&#x2611;
-|Docs|https://github.com/<username>[Name]|&#x2611;
-|Architect|https://github.com/<username>[Name]|&#x2610;
+|Coordination Owner|https://github.com/starksm64[Scott Stark]|&#x2611;
+|PM|https://github.com/<username>[Name]|&#x2610;
+|DevExp|https://github.com/<username>[Name]|&#x2610;
+|Vert.x|https://github.com/<usernname>[Name]|&#x2610;
+|WildFly Swarm|https://github.com/<username>[Name]|&#x2610;
+|Spring Boot|https://github.com/<username>[Name]|&#x2610;
+|QE|https://github.com/<username>[Name]|&#x2610;
+|Docs|https://github.com/<username>[Name]|&#x2610;
+|Architect|https://github.com/<username>[SMS]|&#x2611;
 |=======
 
 // unchecked = &#x2610;
