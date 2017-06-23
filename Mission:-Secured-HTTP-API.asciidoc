@@ -36,6 +36,13 @@ The user is authenticated and authorized via validation of the token.
  
 
 == Acceptance Criteria
+The `redhat-sso` needs to be deployed following the instructions in any of the secured REST application `sso` subproject folders. This project includes a java client that is used to access the secured applications.
+ 
+* a `200` return code with a JSON payload indicates success 
+* a `401` return code is presented for unauthenticated access
+* a `403` return code is presented for an unauthorized access. 
+
+More specifically:
 
 
 === Vert.x-specific Acceptance Criteria
