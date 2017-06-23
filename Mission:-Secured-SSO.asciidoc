@@ -1,5 +1,3 @@
-WARNING: This section is currently under construction. We apologize for the inconvenience:) .
-
 = Secured HTTP API
 :toc:
 
@@ -38,6 +36,8 @@ The user is authenticated and authorized via validation of the token.
  
 
 == Acceptance Criteria
+
+
 === Vert.x-specific Acceptance Criteria
 === Swarm-specific Acceptance Criteria
 === Boot-specific Acceptance Criteria
