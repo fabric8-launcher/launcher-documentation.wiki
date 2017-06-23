@@ -44,7 +44,7 @@ The `redhat-sso` needs to be deployed following the instructions in any of the s
 
 More specifically:
 |===
-
+[loweralpha]
 |`java -jar target/sso-client.jar -app <APP>` Where `<APP>` is one of the following: 
 
 * `secured-springboot-rest`
