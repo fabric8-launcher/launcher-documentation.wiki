@@ -64,7 +64,7 @@ The use case will consist of the following:
 
       
 == Acceptance Criteria
-During nominal work, a curl or http request issued against the following service
+During nominal work, a curl [line-through]#or http# request issued against the following service
 $protocol://$hostname:$port/api/greeting returns { "content": "Hello, World!"}
 If we toggle the name endpoint / service -- issuing GET request:
 $protocol://$hostname:$port/api/state?state=fail
