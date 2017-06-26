@@ -34,27 +34,27 @@ The runtime (Spring Boot, Swarm, Vert.x) provides the code or the jar file conta
 == Use Case
 Success scenario
 
-The use case starts when the application has been deployed into OpenShift
-The user can access the application using a web page provided by the application where the following scenario will be proposed :
-Call the api/cb-state endpoint using the button “cb-state” to check that the status of the circuit breaker returned as plain text is “closed”. Or if you’re using web sockets, the label should display “closed”.
-3.a. (if hystrix/turbine dashboard are deployed)
-Get the hystrix dashboard URL using the command (“oc get route/hystrix-dashboard or minishift openshift service hystrix-dashboard -n your_namespace --url”) and open it with your browser. Click on the button (“monitor stream”). You will be redirected to the turbine server. Under the Circuit section of the screen, verify that the C-B is well monitored and is current status is “closed”. 
-Click on the “greeting service” button to call api/greeting
-Verify that a JSON response message is received {"content": "Hello, World!"}
-Now let’s check a fallback response.
-We first need to toggle the name service to fail - click on the “toggle” button to call api/state endpoint, its label should change to “Fail” (now name service should return 500 HTTP response code when the CB will call it)
-Again click on the “greeting service” button to call api/greeting
-Verify that a JSON response message now received is {"content": "Hello, Fallback!"}
-Call the api/cb-state endpoint using the button “cb-state” to check that the status of the circuit breaker returned as plain text is “open”
-10.a. (if hystrix/turbine dashboard are deployed)
-Open the turbine dashboard. Under the Circuit section of the screen, verify that the C-B status is “open”. 
-Let’s now toggle the name service back to OK - click on the “toggle” button (to call api/state endpoint), its label should change to “OK” (and name service should stop returning 500 HTTP response code, it should be back to 200 HTTP response code)
-Click on the “greeting service” button a few times to call api/greeting, until C-B timeout expires (moving from open to half-open and if it succeeds to closed). In parallel, click also on the “cb-state” button to check the status returned is “closed” again. Or if you’re using web sockets, the label should again display “closed”.
+. The use case starts when the application has been deployed into OpenShift.
+. The user can access the application using a web page provided by the application where the following scenario will be proposed:
+. Call the api/cb-state endpoint using the button “cb-state” to check that the status of the circuit breaker returned as plain text is “closed”. Or if you’re using web sockets, the label should display “closed”.
+. a. (if hystrix/turbine dashboard are deployed)
+Get the hystrix dashboard URL using the command (“oc get route/hystrix-dashboard or minishift openshift service hystrix-dashboard -n your_namespace --url”) and open it with your browser. Click on the button (“monitor stream”). You will be redirected to the turbine server. Under the Circuit section of the screen, verify that the C-B is well monitored and is current status is `closed` 
+. Click on the `Invoke` button to call api/greeting
+. Verify that a JSON response message is received {"content": "Hello, World!"}
+. Now let’s check a fallback response.
+ We first need to toggle the name service to fail - click on the _Toggle_ button to call the `api/state` endpoint, its label should change to _Fail_ (now name service should return 500 HTTP response code when the CB will call it)
+. Click on the _Invoke_ button again to call `api/greeting`.
+. Verify that a JSON response message now received is {"content": "Hello, Fallback!"}
+. Call the `/api/cb-state` endpoint using the _cb-state_ button to check that the status of the circuit breaker returned as plain text is _open_.
+. a. (if hystrix/turbine dashboard are deployed)
+. Open the turbine dashboard. Under the Circuit section of the screen, verify that the C-B status is “open”. 
+. Let’s now toggle the name service back to OK - click on the _Toggle_ button (to call the `/api/state/ endpoint), its label should change to “OK” (and name service should stop returning 500 HTTP response code, it should be back to 200 HTTP response code)
+Click on the _Invoke_ button a few times to call `/api/greeting`, until the C-B timeout expires (moving from _open_ to _half-open_ and, if it succeeds, to _closed_). In parallel, click also on the _cb-state_ button to check the status returned is _closed_ again. Or if you’re using web sockets, the label should again display _closed_.
 Verify that a JSON response message received is {"content": "Hello, World!"}
 
-The use case will consist of :
+The use case will consist of the following:
 
-Develop a HTTP application which uses 2 pods
+Develop an HTTP application which uses 2 pods
 Maven project is designed as 2 maven modules; greeting_service and name_service. No parent pom.xml file is created for the 2 modules 
 Each pod is created from the openshift resources generated by f-m-p executed within each Maven module
 First “name-service” pod contains a /api/name endpoint, which will be used to provide the name (in a JSON content) and a /api/state endpoint, to toggle the name service’s functionality. 
