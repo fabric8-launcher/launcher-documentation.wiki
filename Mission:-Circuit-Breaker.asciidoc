@@ -10,13 +10,13 @@
 == Description
 The purpose of this Mission is to demonstrate how the circuit breaker works when a service fails or becomes unavailable.
 
-To demonstrate this behavior, we will configure a /api/greeting HTTP endpoint which is called by the client to get a personalized greeting. This greeting endpoint then issues a request to a name service, which is hidden behind the /api/name HTTP endpoint. If this name service is fully functional, we get back service’s “World” response (or some other name), otherwise circuit breaker should get the name from the fallback option (a defined fallback method, e.g. could be simple “Fallback”).
+To demonstrate this behavior, we will configure an `/api/greeting` HTTP endpoint which is called by the client to get a personalized greeting. This greeting endpoint then issues a request to a name service, which is hidden behind the `/api/name` HTTP endpoint. If this name service is fully functional, we get back service’s `World` response (or some other name), otherwise circuit breaker should get the name from the fallback option (a defined fallback method, e.g. could be simple `Fallback`).
 
-To have the name service fail or become unavailable, we have two options. We can either kill the pod with the name service, or a more graceful one, to have unavailability programmed into the service itself -- to toggle / switch a name service to throw an exception / error (e.g. return a HTTP 500 response code).
+To have the name service fail or become unavailable, we have two options. We can either kill the pod with the `name` service, or a more graceful one, to have unavailability programmed into the service itself -- to toggle / switch a name service to throw an exception / error (e.g. return a HTTP `500` response code).
 
-This should transition the circuit breaker to go to “open” state. We can then toggle back the name service, to again work properly, hence transition the circuit breaker back to “closed” state.
+This should transition the circuit breaker to go to _open_ state. We can then toggle back the `name` service, to again work properly, hence transition the circuit breaker back to `closed` state.
 
-We should also be able to query the current state of the name service’s circuit breaker state -- via another /api/cb-state HTTP endpoint or some other technology (e.g. web socket). This can / should be nicely visualised in the entry HTML page (index.html).
+We should also be able to query the current state of the `name` service’s circuit breaker state -- via another `/api/cb-state` HTTP endpoint or some other technology (e.g. web socket). This can / should be nicely visualized in the entry HTML page (index.html).
 
 == User Problem
 Implementing a Circuit Breaker and fallback mechanism for Microservice applications
