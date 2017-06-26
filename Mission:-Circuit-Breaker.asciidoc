@@ -42,7 +42,7 @@ Get the hystrix dashboard URL using the command (“oc get route/hystrix-dashboa
 . Click on the `Invoke` button to call api/greeting
 . Verify that a JSON response message is received {"content": "Hello, World!"}
 . Now let’s check a fallback response.
- We first need to toggle the name service to fail - click on the _Toggle_ button to call the `api/state` endpoint, its label should change to _Fail_ (now name service should return 500 HTTP response code when the CB will call it)
+ We first need to toggle the name service to fail - click on the _Toggle_ button to call the `api/state` endpoint, its label should change to _Fail_ (now name service should return a `500` HTTP response code when the CB will call it)
 . Click on the _Invoke_ button again to call `api/greeting`.
 . Verify that a JSON response message now received is {"content": "Hello, Fallback!"}
 . Call the `/api/cb-state` endpoint using the _cb-state_ button to check that the status of the circuit breaker returned as plain text is _open_.
