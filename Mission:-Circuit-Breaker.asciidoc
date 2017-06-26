@@ -96,14 +96,14 @@ During this state transitions, we can issue an http request against the _cb-stat
 
 [source,json]
 --
-{state:"open”}
+{"state":"open"}
 --
 
 or:
 
 [source,json]
 --
-{state:"closed”}
+{"state":"closed"}
 --
 
 === Vert.x-specific Acceptance Criteria
