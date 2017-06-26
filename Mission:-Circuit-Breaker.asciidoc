@@ -66,41 +66,41 @@ The use case will consist of the following:
 == Acceptance Criteria
 During nominal work, a curl request issued against the following service
 `$protocol://$hostname:$port/api/greeting` returns: 
-+
+
 [source,json]
 --
 { "content": "Hello, World!"}
 --
-+
+
 If we toggle the _name_ endpoint / service by issuing an HTTP GET request:
 `$protocol://$hostname:$port/api/state?state=fail`
 (this should make the _name_ service return a `500` HTTP response code)
 we should get a fallback - a curl or http request issued against the following service
 `$protocol://$hostname:$port/api/greeting` returns 
-+
+
 [source,json]
 --
 { "content": "Hello, Fallback!"}
 --
-+
+
 When we toggle back the _name_ service -- issuing GET request with:
 `$protocol://$hostname:$port/api/state?state=ok`
 The greeting endpoint `$protocol://$hostname:$port/api/greeting` should return 
-+
+
 [source,json]
 --
 { "content": "Hello, World!"}
 --
-+
+
 During this state transitions, we can issue an http request against the _cb-state_ endpoint / web socket and should receive a response reflecting its current state: `$protocol://$hostname:$port/api/cb-state` should return one of these responses: 
-+
+
 [source,json]
 --
 {state:"open”}
 --
-+
+
 or:
-+
+
 [source,json]
 --
 {state:"closed”}
