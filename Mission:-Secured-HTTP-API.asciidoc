@@ -27,8 +27,8 @@ The `redhat-sso` needs to be deployed following the instructions in any of the s
 A user navigates to the `index.html` page of the secured booster. On this page, a use can:
 
 * Submit a `GET` request to the secured booster with their current token (if they have one). 
-* Log in to the RH SSO server and obtain a token (for use in accessing the secured booster)
-* Log out of the RH SSO server.
+* Link to log in to the RH SSO server and obtain a token (for use in accessing the secured booster)
+* Link to log out of the RH SSO server.
 
 === Client Application
 A user makes a POST request, that *must* be over _https_, via a command line Java client to the RH SSO server token endpoint (`SSO_AUTH_SERVER_URL`), and provides the following in the body using `application/x-www-form-urlencoded` encoding:
