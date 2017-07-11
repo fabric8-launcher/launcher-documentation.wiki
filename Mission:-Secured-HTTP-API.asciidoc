@@ -102,7 +102,7 @@ produces a `200` result with the expected JSON payload.
 |WildFly Swarm|https://github.com/<username>[Name]|&#x2610;
 |Spring Boot|https://github.com/<username>[Name]|&#x2610;
 |QE|https://github.com/<username>[Name]|&#x2610;
-|Docs|https://github.com/<username>[Name]|&#x2610;
+|Docs|https://github.com/rhoads-zach[Zach Rhoads]|&#x2610;
 |Architect|https://github.com/<username>[SMS]|&#x2611;
 |=======
 
