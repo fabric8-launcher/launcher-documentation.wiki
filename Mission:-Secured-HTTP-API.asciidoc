@@ -95,7 +95,7 @@ produces a `200` result with the expected JSON payload.
 
 == Approval
 |=======
-|Coordination Owner|https://github.com/starksm64[Scott Stark]|&#x2611;
+|Coordination Owner|https://github.com/pmlopes[Paulo Lopes]|&#x2610;
 |PM|https://github.com/<username>[Name]|&#x2610;
 |DevExp|https://github.com/<username>[Name]|&#x2610;
 |Vert.x|https://github.com/<usernname>[Name]|&#x2610;
