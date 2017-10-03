@@ -97,7 +97,7 @@ produces a `200` result with the expected JSON payload.
 |=======
 |Coordination Owner|https://github.com/pmlopes[Paulo Lopes]|&#x2611;
 |PM|https://github.com/<username>[John Clingan]|&#x2610;
-|DevExp|https://github.com/<username>[Name]|&#x2610;
+|DevExp|https://github.com/<username>[Andrew Lee Rubinger]|&#x2610;
 |Vert.x|https://github.com/<usernname>[Paulo Lopes]|&#x2611;
 |WildFly Swarm|https://github.com/<username>[Name]|&#x2610;
 |Spring Boot|https://github.com/<username>[Name]|&#x2610;
