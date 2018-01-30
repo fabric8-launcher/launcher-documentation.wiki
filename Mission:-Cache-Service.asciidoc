@@ -167,7 +167,7 @@ The application is expected to rely on the `@Cacheable` annotation. See https://
 |=======
 |Product Management|https://github.com/<username>[John Clingan]|&#x2610;
 |DevExp|https://github.com/<username>[Andy Rubinger]|&#x2610;
-|Vert.x|https://github.com/<usernname>[Clement Escoffier]|&#x2610;
+|Vert.x|https://github.com/<usernname>[Clement Escoffier]|&#x2611;
 |WildFly Swarm|https://github.com/<username>[Ken Finnigan]|&#x2610;
 |Spring Boot|https://github.com/<username>[Charles Moulliard]|&#x2610;
 |QE|https://github.com/<username>[Ladislav Thon]|&#x2610;
