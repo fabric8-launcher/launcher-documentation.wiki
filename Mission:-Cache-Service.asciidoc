@@ -38,6 +38,8 @@ This mission has:
 * The Cache Service used by the Greeting Service to store the last response from the Cute Name Service.
 
 
+image::https://github.com/karesti/images/blob/master/cache-mission.png[Cache mission]
+
 === Prerequisites
 
 * The user has accessed an OpenShift instance, and is logged in (using oc login …)
@@ -102,6 +104,60 @@ We make the hypothesis that the full system is deployed (JDG, Greeting and Cute 
 |9|Invocation of the Greeting Service(/api/greeting)|HTTP 200, JSON Response: `{“message”: “hello %cutename”}` Same cute name as in step 8. Response time lower than in step 8|As the cute name should be retrieved from the cache, the response time must be lower than the one measured in step 8.
 
 |====================================================================
+
+== Services
+
+=== Greeting Service API
+
+The Greeting Service is very close to the one developed in the booster 100 - HTTP API. The main endpoint is `/api/greeting` returning a JSON object containing the `message` attribute with the value `hello %cutename`. The main difference with the 100 - HTTP API booster is that we don’t use the name passed by the user, but we retrieve the cute name from the cute name service or from the cache if the cache contains a value. The key used in the cache should be “cute-name”. 
+
+In addition to /api/greeting, the greeting service must provide a few other endpoint as described in the following table:
+
+|=======
+|Method|Path|Expected result|Notes
+
+|GET|/api/greeting|Status Code: 200 Content-Type: application/json; charset=utf-8 Payload: `{“message”: “hello cute name”}`|The endpoint must check if the cache contains a value. If the cache contains a value, this value is used. If not, the value is retrieved from the Cute Name service and cached.
+
+|GET|/api/cached|Status Code: 200 Content-Type: application/json; charset=utf-8 Payload:
+`{“cached”: true|false}`|This endpoint checks whether or not a value is cached (and still valid).
+
+|POST|/api/ttl|Request Body: `{“ttl”: ttl_in_second}` Status Code: 200 Content-Type: application/json; charset=utf-8 Payload: `{“ttl”: ttl_in_second}`|This endpoints changes the TTL used the next time the value is cached.
+
+|=======
+
+=== Cute Name Service 
+The cute service needs to delay the response time by 2 seconds. Basically, the cute name service computes a random name by concatenating one adjective and one noun. It should take care to not regenerate the same name twice (for a given deployment).
+ 
+An example of implementation is available here: https://gist.github.com/cescoffier/dfb04bd7061cc1b014dbcd37eb95130d
+
+The cute name service exposes a HTTP endpoint behaving as follows: 
+
+|=======
+|Method|Path|Expected result|Notes
+
+|GET|/api/name|Status Code: 200 Content-Type: application/json; charset=utf-8 Payload: `{“name”: “the generated name”}`|The endpoint delays the response by 2 seconds and then generate a name a described above.
+
+|=======
+
+
+=== Eclipse Vert.x-specific Acceptance Criteria
+
+The application manipulates the cache using an explicit asynchronous API. This Cache client needs to be developed outside of the scope of this mission.
+
+=== Swarm-specific Acceptance Criteria
+
+=== Spring Boot-specific Acceptance Criteria
+
+The application is expected to rely on the `@Cacheable` annotation. See https://spring.io/guides/gs/caching/ for details.
+ 
+
+=== Node.js specific Acceptance Criteria
+
+== Future work
+
+. Extend or build a new mission to allow caching of database accesses. Particular implementations will use Hibernate ORM second level cache.
+. Extend the mission to accept the service catalog binding approach.
+. Use generated secrets to handle authentication
 
 
 == Approval
