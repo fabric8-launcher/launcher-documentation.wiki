@@ -37,11 +37,12 @@ This mission has:
 * The Cute Name Service computing a cute name. This call takes at least 2 seconds (this time must be handled in the implementation).
 * The Cache Service used by the Greeting Service to store the last response from the Cute Name Service.
 
+
 === Prerequisites
 
 * The user has accessed an OpenShift instance, and is logged in (using oc login …)
 
-== Example of User Workflow
+=== Example of User Workflow
 
 Note: The step 1 to 3 should be automated by the booster deployment.
 
@@ -77,6 +78,30 @@ Each runtime decides which http://infinispan.org/hotrod-clients to use. Runtimes
 
 == User Flow
 We make the hypothesis that the full system is deployed (JDG, Greeting and Cute Name services).
+
+[]
+|====================================================================
+|Steps|Action|Assertions|Notes
+
+|1|Deployment of Infinispan, and the services. Wait for readiness|All pods ready|
+
+|2|Invocation of the Greeting Service (/api/greeting)|HTTP 200, JSON response: {`“message”: “hello %cutename”}`|Measure the response time. Store the %cutename
+
+|3|Invocation of the Greeting Service(/api/greeting)|HTTP 200, JSON Response: `{“message”: “hello %cutename”}` Same cute name as in step2. Response time lower than in step 2|As the cute name should be retrieved from the cache, the response time must be lower than the one measured in step 2.
+
+|4|Wait for TTL (5 seconds)||Alternatively, we can poll/api/cached which returns whether or not the cache is empty and if the value is valid. (detail below)
+
+|5|Invocation of the Greeting Service(/api/greeting)|HTTP 200, JSON response: `{“message”: “hello %cutename”}` Response time greater than in step 3. Cute name different from step 2|
+
+|6|Clear the cache and retest|Offer a button to clear the cache completely. Once done, the service will again become “slow” for the first time. This action clears the cache completely|
+
+|7|Change the TTL to another value.POST to/api/ttl|HTTP 200, JSON response: `{“ttl”: the_new_ttl}`|
+
+|8|Invocation of the Greeting Service(/api/greeting)|HTTP 200, JSON response: `{“message”: “hello %cutename”}`|Measure the response time. Store the %cutename
+
+|9|Invocation of the Greeting Service(/api/greeting)|HTTP 200, JSON Response: `{“message”: “hello %cutename”}` Same cute name as in step 8. Response time lower than in step 8|As the cute name should be retrieved from the cache, the response time must be lower than the one measured in step 8.
+
+|====================================================================
 
 
 == Approval
