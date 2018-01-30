@@ -71,9 +71,9 @@ oc new-app --template=caching-service \
 
 This workflow provides a way to measure the benefits from the cache.
 
-== Integration & Implementation Requirements
+=== Integration & Implementation Requirements
 
-=== Cache integration
+==== Cache integration
 The Greeting Service must use the cache in the most idiomatic way depending on the runtime. The different runtimes such as Eclipse Vert.x, Wildfly Swarm, Node.js and Spring Boot have different approaches dealing with caches. It’s up to the runtime team to provide natural integration. However, the rest of the mission stays unchanged.
  
 Each runtime decides which http://infinispan.org/hotrod-clients to use. Runtimes can also decide how they locate the JDG server. Service discovery (using the kubernetes API or DNS) is recommended.
@@ -139,6 +139,7 @@ The cute name service exposes a HTTP endpoint behaving as follows:
 
 |=======
 
+== Specific Acceptance Criteria
 
 === Eclipse Vert.x-specific Acceptance Criteria
 
