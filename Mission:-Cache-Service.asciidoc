@@ -33,6 +33,7 @@ From the user perspective, this pattern improves the global response time.
 === Global Architecture
 
 This mission has:
+
 * A user page demonstrating the mission – this page is served by the first microservice (Greeting Service)
 * The Greeting Service responding greetings upon requests. This service relies on the Cute Name Service
 * The Cute Name Service computing a cute name. This call takes at least 2 seconds (this time must be handled in the implementation).
