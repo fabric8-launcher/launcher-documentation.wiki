@@ -137,7 +137,7 @@ The cute name service exposes a HTTP endpoint behaving as follows:
 |=======
 |Method|Path|Expected result|Notes
 
-|GET|`/api/name`|Status Code: 200 Content-Type: application/json; charset=utf-8 Payload: `{“name”: “the generated name”}`|The endpoint delays the response by 2 seconds and then generate a name a described above.
+|GET|`/api/name`|Status Code: `200` Content-Type: `application/json; charset=utf-8` Payload: `{“name”: “the generated name”}`|The endpoint delays the response by 2 seconds and then generate a name a described above.
 
 |=======
 
