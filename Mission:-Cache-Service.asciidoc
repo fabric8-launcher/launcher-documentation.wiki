@@ -14,6 +14,71 @@ This mission covers:
 * The deployment of a cache on OpenShift
 * How applications leverage this cache service 
 
+== User Problem
+
+A developer is implementing a microservice relying on another microservice outside of her “jurisdiction”. This second microservice (CuteNameService) does not respond to request in a timely fashion due to the heavy computation required to compute a Cute Name. To improve the response time of the microservice, the developer decides to store the last response in the cache (for a few seconds) avoiding the calls to the CuteNameService. Her microservice immediately sees the benefits on its response time because most of the calls reuse the cached value.
+ 
+From the user perspective, this pattern improves the global response time.
+
+== Concepts & Architectural Patterns
+
+* Microservice bindings (HTTP / REST)
+* Caching
+* Time To Live (TTL)
+* Response time & Responsiveness
+
+== Use case
+
+=== Global Architecture
+
+This mission has:
+* A user page demonstrating the mission – this page is served by the first microservice (Greeting Service)
+* The Greeting Service responding greetings upon requests. This service relies on the Cute Name Service
+* The Cute Name Service computing a cute name. This call takes at least 2 seconds (this time must be handled in the implementation).
+* The Cache Service used by the Greeting Service to store the last response from the Cute Name Service.
+
+=== Prerequisites
+
+* The user has accessed an OpenShift instance, and is logged in (using oc login …)
+
+== Example of User Workflow
+
+Note: The step 1 to 3 should be automated by the booster deployment.
+
+
+. The user or launcher deploys the JDG Cache Service. Instructions are avalable on https://github.com/jboss-container-images/jboss-dataservices-image#getting-started
+
+----
+oc create -f templates/caching-service.json
+oc new-app --template=caching-service \ 
+  --param=NAMESPACE=jdg \ 
+  --param=APPLICATION_NAME=jdg-caching-service \   
+--param=IMAGE=registry.access.redhat.com/jboss-dataservices/datagrid-online-services
+ \ --param=APPLICATION_USER=jdg-user
+----
+
+. The user deploys the Cute Name Service. A service is exposed.
+. The user deploys the Greeting Service. A route is exposed.
+. User Flow starts - The user accesses the page exposed by the Greeting Service. The page should indicate whether the cached value (the last retrieved cute name) is cached and still valid.
+. User can see on the page: A button to invoke the Greeting Service, a field/box showing the current status of the cache, which initially is clear, and a field allowing the user to set the the TTL of the cache.  Each field/box has a tooltip showing more information.
+. The user clicks on a button invoking the Greeting Service relying on the Cute Name Service. The response time is measured in the web page. As it’s the first call, there is no cached value. The Greeting Service needs to check whether a value has been cached, and if not call the Cute Name service. The response is stored in the cache with a TTL (5 seconds by default). The booster page provides a form to change the TTL. The API to change the TTL is given below. The value is store in the cache to a specific key with the last set TTL. By default the TTL is set to 5 seconds.
+. The user clicks another time on the button. The Greeting Service retrieved the cached value and can answer to the request immediately.
+. All requests emitted within the set TTL window benefits from the cached value. Once this period is over, back to step 5.
+. The user can also click on the clear cache button to invalidate the data stored in the cache. The next access to the Greeting Service is slow as the Cute Name Service needs to be called. Additionally, the user can change the TTL. Changing the TTL will only be taken into account when the next value is cached. The text on the page should explain this to the user.
+
+This workflow provides a way to measure the benefits from the cache.
+
+== Integration & Implementation Requirements
+
+=== Cache integration
+The Greeting Service must use the cache in the most idiomatic way depending on the runtime. The different runtimes such as Eclipse Vert.x, Wildfly Swarm, Node.js and Spring Boot have different approaches dealing with caches. It’s up to the runtime team to provide natural integration. However, the rest of the mission stays unchanged.
+ 
+Each runtime decides which http://infinispan.org/hotrod-clients to use. Runtimes can also decide how they locate the JDG server. Service discovery (using the kubernetes API or DNS) is recommended.
+
+== User Flow
+We make the hypothesis that the full system is deployed (JDG, Greeting and Cute Name services).
+
+
 == Approval
 |=======
 |Coordination Owner|https://github.com/<username>[Ales Justin]|&#x2610;
