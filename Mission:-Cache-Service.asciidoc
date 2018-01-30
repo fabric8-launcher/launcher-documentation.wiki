@@ -51,7 +51,7 @@ image::https://github.com/karesti/images/blob/master/cache-mission.png[Cache mis
 Note: The step 1 to 3 should be automated by the booster deployment.
 
 
-. The user or launcher deploys the JDG Cache Service. Instructions are avalable on https://github.com/jboss-container-images/jboss-dataservices-image#getting-started
+. The user or launcher deploys the JDG Cache Service. Instructions are available on https://github.com/jboss-container-images/jboss-dataservices-image#getting-started[here]
 
 ----
 oc create -f templates/caching-service.json
@@ -78,7 +78,7 @@ This workflow provides a way to measure the benefits from the cache.
 ==== Cache integration
 The Greeting Service must use the cache in the most idiomatic way depending on the runtime. The different runtimes such as Eclipse Vert.x, Wildfly Swarm, Node.js and Spring Boot have different approaches dealing with caches. It’s up to the runtime team to provide natural integration. However, the rest of the mission stays unchanged.
  
-Each runtime decides which http://infinispan.org/hotrod-clients to use. Runtimes can also decide how they locate the JDG server. Service discovery (using the kubernetes API or DNS) is recommended.
+Each runtime decides which http://infinispan.org/hotrod-clients[Hot-Rod client] to use. Runtimes can also decide how they locate the JDG server. Service discovery (using the kubernetes API or DNS) is recommended.
 
 == User Flow
 We make the hypothesis that the full system is deployed (JDG, Greeting and Cute Name services).
@@ -89,21 +89,21 @@ We make the hypothesis that the full system is deployed (JDG, Greeting and Cute 
 
 |1|Deployment of Infinispan, and the services. Wait for readiness|All pods ready|
 
-|2|Invocation of the Greeting Service (/api/greeting)|HTTP 200, JSON response: {`“message”: “hello %cutename”}`|Measure the response time. Store the %cutename
+|2|Invocation of the Greeting Service (`/api/greeting`)|HTTP `200`, JSON response: {`“message”: “hello %cutename”}`|Measure the response time. Store the `%cutename`
 
-|3|Invocation of the Greeting Service(/api/greeting)|HTTP 200, JSON Response: `{“message”: “hello %cutename”}` Same cute name as in step2. Response time lower than in step 2|As the cute name should be retrieved from the cache, the response time must be lower than the one measured in step 2.
+|3|Invocation of the Greeting Service(`/api/greeting`)|HTTP `200`, JSON Response: `{“message”: “hello %cutename”}` Same cute name as in step2. Response time lower than in step 2|As the cute name should be retrieved from the cache, the response time must be lower than the one measured in step 2.
 
-|4|Wait for TTL (5 seconds)||Alternatively, we can poll/api/cached which returns whether or not the cache is empty and if the value is valid. (detail below)
+|4|Wait for TTL (5 seconds)||Alternatively, we can poll `/api/cached` which returns whether or not the cache is empty and if the value is valid. (detail below)
 
-|5|Invocation of the Greeting Service(/api/greeting)|HTTP 200, JSON response: `{“message”: “hello %cutename”}` Response time greater than in step 3. Cute name different from step 2|
+|5|Invocation of the Greeting Service(`/api/greeting`)|HTTP `200`, JSON response: `{“message”: “hello %cutename”}` Response time greater than in step 3. Cute name different from step 2|
 
 |6|Clear the cache and retest|Offer a button to clear the cache completely. Once done, the service will again become “slow” for the first time. This action clears the cache completely|
 
-|7|Change the TTL to another value.POST to/api/ttl|HTTP 200, JSON response: `{“ttl”: the_new_ttl}`|
+|7|Change the TTL to another value. POST to `/api/ttl`|HTTP `200`, JSON response: `{“ttl”: the_new_ttl}`|
 
-|8|Invocation of the Greeting Service(/api/greeting)|HTTP 200, JSON response: `{“message”: “hello %cutename”}`|Measure the response time. Store the %cutename
+|8|Invocation of the Greeting Service(`/api/greeting`)|HTTP `200`, JSON response: `{“message”: “hello %cutename”}`|Measure the response time. Store the %cutename
 
-|9|Invocation of the Greeting Service(/api/greeting)|HTTP 200, JSON Response: `{“message”: “hello %cutename”}` Same cute name as in step 8. Response time lower than in step 8|As the cute name should be retrieved from the cache, the response time must be lower than the one measured in step 8.
+|9|Invocation of the Greeting Service(`/api/greeting`)|HTTP `200`, JSON Response: `{“message”: “hello %cutename”}` Same cute name as in step 8. Response time lower than in step 8|As the cute name should be retrieved from the cache, the response time must be lower than the one measured in step 8.
 
 |====================================================================
 
@@ -113,24 +113,24 @@ We make the hypothesis that the full system is deployed (JDG, Greeting and Cute 
 
 The Greeting Service is very close to the one developed in the booster 100 - HTTP API. The main endpoint is `/api/greeting` returning a JSON object containing the `message` attribute with the value `hello %cutename`. The main difference with the 100 - HTTP API booster is that we don’t use the name passed by the user, but we retrieve the cute name from the cute name service or from the cache if the cache contains a value. The key used in the cache should be “cute-name”. 
 
-In addition to /api/greeting, the greeting service must provide a few other endpoint as described in the following table:
+In addition to `/api/greeting`, the greeting service must provide a few other endpoint as described in the following table:
 
 |=======
 |Method|Path|Expected result|Notes
 
-|GET|/api/greeting|Status Code: 200 Content-Type: application/json; charset=utf-8 Payload: `{“message”: “hello cute name”}`|The endpoint must check if the cache contains a value. If the cache contains a value, this value is used. If not, the value is retrieved from the Cute Name service and cached.
+|GET|`/api/greeting`|Status Code: `200` Content-Type: `application/json; charset=utf-8` Payload: `{“message”: “hello cute name”}`|The endpoint must check if the cache contains a value. If the cache contains a value, this value is used. If not, the value is retrieved from the Cute Name service and cached.
 
-|GET|/api/cached|Status Code: 200 Content-Type: application/json; charset=utf-8 Payload:
-`{“cached”: true|false}`|This endpoint checks whether or not a value is cached (and still valid).
+|GET|`/api/cached`|Status Code: `200` Content-Type: `application/json; charset=utf-8` Payload:
+`{“cached”: true or false}`|This endpoint checks whether or not a value is cached (and still valid).
 
-|POST|/api/ttl|Request Body: `{“ttl”: ttl_in_second}` Status Code: 200 Content-Type: application/json; charset=utf-8 Payload: `{“ttl”: ttl_in_second}`|This endpoints changes the TTL used the next time the value is cached.
+|POST|`/api/ttl`|Request Body: `{“ttl”: ttl_in_second}` Status Code: `200` Content-Type: `application/json; charset=utf-8` Payload: `{“ttl”: ttl_in_second}`|This endpoints changes the TTL used the next time the value is cached.
 
 |=======
 
 === Cute Name Service 
 The cute service needs to delay the response time by 2 seconds. Basically, the cute name service computes a random name by concatenating one adjective and one noun. It should take care to not regenerate the same name twice (for a given deployment).
  
-An example of implementation is available here: https://gist.github.com/cescoffier/dfb04bd7061cc1b014dbcd37eb95130d
+An example of implementation is available https://gist.github.com/cescoffier/dfb04bd7061cc1b014dbcd37eb95130d[here]. 
 
 The cute name service exposes a HTTP endpoint behaving as follows: 
 
@@ -151,7 +151,7 @@ The application manipulates the cache using an explicit asynchronous API. This C
 
 === Spring Boot-specific Acceptance Criteria
 
-The application is expected to rely on the `@Cacheable` annotation. See https://spring.io/guides/gs/caching/ for details.
+The application is expected to rely on the `@Cacheable` annotation. See https://spring.io/guides/gs/caching/[caching guide] for details.
  
 
 === Node.js specific Acceptance Criteria
