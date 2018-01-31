@@ -171,7 +171,7 @@ The application is expected to rely on the `@Cacheable` annotation. See https://
 |WildFly Swarm|https://github.com/<username>[Ken Finnigan]|&#x2610;
 |Spring Boot|https://github.com/<username>[Charles Moulliard]|&#x2610;
 |QE|https://github.com/<username>[Ladislav Thon]|&#x2610;
-|Docs|https://github.com/<username>[Zach Rhoads]|&#x2610;
+|Docs|https://github.com/inoxx03[Stefan Sitani]|&#x2610;
 |Architect|https://github.com/<username>[Emmanuel Bernard]|&#x2610;
 |=======
 
