@@ -62,7 +62,7 @@ oc new-app --template=caching-service \
 1. The user deploys the Cute Name Service. A service is exposed.
 2. The user deploys the Greeting Service. A route is exposed.
 3. User Flow starts - The user accesses the page exposed by the Greeting Service. The page should indicate whether the cached value (the last retrieved cute name) is cached and still valid.
-4. User can see on the page: A button to invoke the Greeting Service, a field/box showing the current status of the cache, which initially is clear, and a field allowing the user to set the the TTL of the cache.  Each field/box has a tooltip showing more information.
+4. User can see on the page: A button to invoke the Greeting Service, a field/box showing the current status of the cache, which initially is clear. Each field/box has a tooltip showing more information.
 5. The user clicks on a button invoking the Greeting Service relying on the Cute Name Service. The response time is measured in the web page. As it’s the first call, there is no cached value. The Greeting Service needs to check whether a value has been cached, and if not call the Cute Name service. The response is stored in the cache with a TTL (5 seconds by default).
 6. The user clicks another time on the button. The Greeting Service retrieved the cached value and can answer to the request immediately.
 7. All requests emitted within the set TTL window benefits from the cached value. Once this period is over, back to step 5.
