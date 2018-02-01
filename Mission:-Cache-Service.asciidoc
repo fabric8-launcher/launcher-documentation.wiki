@@ -39,7 +39,6 @@ This mission has:
 * The Cute Name Service computing a cute name. This call takes at least 2 seconds (this time must be handled in the implementation).
 * The Cache Service used by the Greeting Service to store the last response from the Cute Name Service.
 
-
 image::https://github.com/karesti/images/blob/master/cache-mission.png[Cache mission]
 
 === Prerequisites
@@ -48,28 +47,26 @@ image::https://github.com/karesti/images/blob/master/cache-mission.png[Cache mis
 
 === Example of User Workflow
 
-Note: The step 1 to 3 should be automated by the booster deployment.
+Note: The step 1 to 3 should be automated by the booster deployment. The user or launcher deploys the JDG Cache Service. Instructions are available on https://github.com/jboss-container-images/jboss-dataservices-image#getting-started[here]
 
-
-. The user or launcher deploys the JDG Cache Service. Instructions are available on https://github.com/jboss-container-images/jboss-dataservices-image#getting-started[here]
-
+[source]
 ----
 oc create -f templates/caching-service.json
 oc new-app --template=caching-service \ 
   --param=NAMESPACE=jdg \ 
   --param=APPLICATION_NAME=jdg-caching-service \   
---param=IMAGE=registry.access.redhat.com/jboss-dataservices/datagrid-online-services
- \ --param=APPLICATION_USER=jdg-user
+  --param=IMAGE=registry.access.redhat.com/jboss-dataservices/datagrid-online-services\ 
+  --param=APPLICATION_USER=jdg-user
 ----
 
-. The user deploys the Cute Name Service. A service is exposed.
-. The user deploys the Greeting Service. A route is exposed.
-. User Flow starts - The user accesses the page exposed by the Greeting Service. The page should indicate whether the cached value (the last retrieved cute name) is cached and still valid.
-. User can see on the page: A button to invoke the Greeting Service, a field/box showing the current status of the cache, which initially is clear, and a field allowing the user to set the the TTL of the cache.  Each field/box has a tooltip showing more information.
-. The user clicks on a button invoking the Greeting Service relying on the Cute Name Service. The response time is measured in the web page. As it’s the first call, there is no cached value. The Greeting Service needs to check whether a value has been cached, and if not call the Cute Name service. The response is stored in the cache with a TTL (5 seconds by default). The booster page provides a form to change the TTL. The API to change the TTL is given below. The value is store in the cache to a specific key with the last set TTL. By default the TTL is set to 5 seconds.
-. The user clicks another time on the button. The Greeting Service retrieved the cached value and can answer to the request immediately.
-. All requests emitted within the set TTL window benefits from the cached value. Once this period is over, back to step 5.
-. The user can also click on the clear cache button to invalidate the data stored in the cache. The next access to the Greeting Service is slow as the Cute Name Service needs to be called. Additionally, the user can change the TTL. Changing the TTL will only be taken into account when the next value is cached. The text on the page should explain this to the user.
+1. The user deploys the Cute Name Service. A service is exposed.
+2. The user deploys the Greeting Service. A route is exposed.
+3. User Flow starts - The user accesses the page exposed by the Greeting Service. The page should indicate whether the cached value (the last retrieved cute name) is cached and still valid.
+4. User can see on the page: A button to invoke the Greeting Service, a field/box showing the current status of the cache, which initially is clear, and a field allowing the user to set the the TTL of the cache.  Each field/box has a tooltip showing more information.
+5. The user clicks on a button invoking the Greeting Service relying on the Cute Name Service. The response time is measured in the web page. As it’s the first call, there is no cached value. The Greeting Service needs to check whether a value has been cached, and if not call the Cute Name service. The response is stored in the cache with a TTL (5 seconds by default).
+6. The user clicks another time on the button. The Greeting Service retrieved the cached value and can answer to the request immediately.
+7. All requests emitted within the set TTL window benefits from the cached value. Once this period is over, back to step 5.
+8. The user can also click on the clear cache button to invalidate the data stored in the cache. The next access to the Greeting Service is slow as the Cute Name Service needs to be called. 
 
 This workflow provides a way to measure the benefits from the cache.
 
@@ -99,12 +96,6 @@ We make the hypothesis that the full system is deployed (JDG, Greeting and Cute 
 
 |6|Clear the cache and retest|Offer a button to clear the cache completely. Once done, the service will again become “slow” for the first time. This action clears the cache completely|
 
-|7|Change the TTL to another value. POST to `/api/ttl`|HTTP `200`, JSON response: `{“ttl”: the_new_ttl}`|
-
-|8|Invocation of the Greeting Service(`/api/greeting`)|HTTP `200`, JSON response: `{“message”: “hello %cutename”}`|Measure the response time. Store the %cutename
-
-|9|Invocation of the Greeting Service(`/api/greeting`)|HTTP `200`, JSON Response: `{“message”: “hello %cutename”}` Same cute name as in step 8. Response time lower than in step 8|As the cute name should be retrieved from the cache, the response time must be lower than the one measured in step 8.
-
 |====================================================================
 
 == Services
@@ -121,9 +112,7 @@ In addition to `/api/greeting`, the greeting service must provide a few other en
 |GET|`/api/greeting`|Status Code: `200` Content-Type: `application/json; charset=utf-8` Payload: `{“message”: “hello cute name”}`|The endpoint must check if the cache contains a value. If the cache contains a value, this value is used. If not, the value is retrieved from the Cute Name service and cached.
 
 |GET|`/api/cached`|Status Code: `200` Content-Type: `application/json; charset=utf-8` Payload:
-`{“cached”: true or false}`|This endpoint checks whether or not a value is cached (and still valid).
-
-|POST|`/api/ttl`|Request Body: `{“ttl”: ttl_in_second}` Status Code: `200` Content-Type: `application/json; charset=utf-8` Payload: `{“ttl”: ttl_in_second}`|This endpoints changes the TTL used the next time the value is cached.
+`{“cached”: true or false}`|This endpoint checks whether or not a value is cached (and still valid) This endpoint does not returned the cached value.
 
 |=======
 
@@ -158,9 +147,9 @@ The application is expected to rely on the `@Cacheable` annotation. See https://
 
 == Future work
 
-. Extend or build a new mission to allow caching of database accesses. Particular implementations will use Hibernate ORM second level cache.
-. Extend the mission to accept the service catalog binding approach.
-. Use generated secrets to handle authentication
+* Extend or build a new mission to allow caching of database accesses. Particular implementations will use Hibernate ORM second level cache.
+* Extend the mission to accept the service catalog binding approach.
+* Use generated secrets to handle authentication
 
 
 == Approval
