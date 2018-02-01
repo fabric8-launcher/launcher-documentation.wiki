@@ -114,6 +114,8 @@ In addition to `/api/greeting`, the greeting service must provide a few other en
 |GET|`/api/cached`|Status Code: `200` Content-Type: `application/json; charset=utf-8` Payload:
 `{“cached”: true or false}`|This endpoint checks whether or not a value is cached (and still valid) This endpoint does not returned the cached value.
 
+|POST|`/api/cached`|Status Code: `204` |This endpoint clears the cached value if any. In any case it returns a `204 NO CONTENT` response.
+
 |=======
 
 === Cute Name Service 
