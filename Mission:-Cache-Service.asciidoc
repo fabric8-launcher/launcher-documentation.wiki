@@ -86,7 +86,7 @@ We make the hypothesis that the full system is deployed (JDG, Greeting and Cute 
 
 |1|Deployment of Infinispan, and the services. Wait for readiness|All pods ready|
 
-|2|Invocation of the Greeting Service (`/api/greeting`)|HTTP `200`, JSON response: {`“message”: “hello %cutename”}`|Measure the response time (UI). Store the `%cutename` (using the cache service)
+|2|Invocation of the Greeting Service (`/api/greeting`)|HTTP `200`, JSON response: {`“message”: “hello %cutename”}`|Measure the response time (in the UI). Store the `%cutename` (using the cache service)
 
 |3|Invocation of the Greeting Service(`/api/greeting`)|HTTP `200`, JSON Response: `{“message”: “hello %cutename”}` Same cute name as in step2. Response time lower than in step 2|As the cute name should be retrieved from the cache, the response time must be lower than the one measured in step 2.
 
