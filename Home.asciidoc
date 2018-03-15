@@ -7,9 +7,9 @@ Welcome to the documentation wiki!
 |link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Relational-Database-Backend[Relational Database Backend]  | Maintenance | Released | Released | Released
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-ConfigMap[ConfigMap]| Maintenance | Released| Released | Released
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Health-Check[Health Check]| Maintenance | Released| Released | Released
-|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Secured-HTTP-API[Secured HTTP API] |Under Development|In Development|In Development|In Development
+|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Secured-HTTP-API[Secured HTTP API] |Under Development|In Development|In Development| Released
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Documentation-Site[Documentation Site] | Maintenance|In Maintenance|In Maintenance|In Maintenance
-|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Circuit-Breaker[Circuit Breaker]|Under Development|Released|In Development|In Development
+|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Circuit-Breaker[Circuit Breaker]|Under Development|Released|In Development| Released
 |link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Cache-Service[Cache Service]|Blocking under Mission finalization|Blocking under Mission finalization|Blocking under Mission finalization|Blocking under Mission finalization
 |====================================================================
 
