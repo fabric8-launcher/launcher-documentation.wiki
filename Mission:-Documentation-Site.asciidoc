@@ -44,6 +44,8 @@ $ scripts/addGuide.sh test-page
 
 === Boot-specific Acceptance Criteria
 
+=== Node.js-specific Acceptance Criteria
+
 == Integration Requirements
 
 == Tags
@@ -58,6 +60,7 @@ $ scripts/addGuide.sh test-page
 |Vert.x|https://github.com/<usernname>[Name]|&#x2610;
 |WildFly Swarm|https://github.com/<username>[Name]|&#x2610;
 |Spring Boot|https://github.com/<username>[Name]|&#x2610;
+|Node.js|https://github.com/<username>[Name]|&#x2610;
 |QE|https://github.com/<username>[Name]|&#x2610;
 |Docs|https://github.com/<username>[Name]|&#x2610;
 |Architect|https://github.com/<username>[Name]|&#x2610;
