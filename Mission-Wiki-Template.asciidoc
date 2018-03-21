@@ -27,6 +27,7 @@ _A detailed description of the use case, including CLI command examples_
 === Vert.x-specific Acceptance Criteria
 === Swarm-specific Acceptance Criteria
 === Boot-specific Acceptance Criteria
+=== Node.js Acceptance Criteria
 == Integration Requirements
 == Tags
 == Notes
@@ -39,6 +40,7 @@ _A detailed description of the use case, including CLI command examples_
 |Vert.x|https://github.com/<usernname>[Name]|&#x2611;
 |WildFly Swarm|https://github.com/<username>[Name]|&#x2611;
 |Spring Boot|https://github.com/<username>[Name]|&#x2611;
+|Node.js|https://github.com/<username>[Name]|&#x2611;
 |QE|https://github.com/<username>[Name]|&#x2611;
 |Docs|https://github.com/<username>[Name]|&#x2611;
 |Architect|https://github.com/<username>[Name]|&#x2610;
