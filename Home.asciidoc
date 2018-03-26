@@ -3,14 +3,14 @@ Welcome to the documentation wiki!
 [options="header"]
 |====================================================================
 |Mission          |Status      |Vert.x Status     |Spring Boot Status     |WildFly Swarm Status     |Node.js Status
-|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-HTTP-API[HTTP API] | Maintenance | Released | Released | Released     | Released
-|link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Relational-Database-Backend[Relational Database Backend]  | Maintenance | Released | Released | Released     | Released
-|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-ConfigMap[ConfigMap]| Maintenance | Released| Released | Released     | Released
-|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Health-Check[Health Check]| Maintenance | Released| Released | Released     | Released
-|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Secured-HTTP-API[Secured HTTP API] |Under Development|In Development|In Development| Released     | Released
-|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Documentation-Site[Documentation Site] | Maintenance|In Maintenance|In Maintenance|In Maintenance|In Maintenance
-|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Circuit-Breaker[Circuit Breaker]|Under Development|Released|In Development| Released     | Released
-|link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Cache-Service[Cache Service]|Blocking under Mission finalization|Blocking under Mission finalization|Blocking under Mission finalization|Blocking under Mission finalization|Blocking under Mission finalization
+|100: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-HTTP-API[HTTP API] | Maintenance | Released | Released | Released     | Released
+|101: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Relational-Database-Backend[Relational Database Backend]  | Maintenance | Released | Released | Released     | Released
+|102: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-ConfigMap[ConfigMap]| Maintenance | Released| Released | Released     | Released
+|103: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Secured-HTTP-API[Secured HTTP API] |Under Development|In Development|In Development| Released     | Released
+|104: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Health-Check[Health Check]| Maintenance | Released| Released | Released     | Released
+|105: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Documentation-Site[Documentation Site] | Maintenance|In Maintenance|In Maintenance|In Maintenance|In Maintenance
+|106: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Circuit-Breaker[Circuit Breaker]|Under Development|Released|In Development| Released     | Released
+|107: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Cache-Service[Cache Service]|Blocking under Mission finalization|Blocking under Mission finalization|Blocking under Mission finalization|Blocking under Mission finalization|Blocking under Mission finalization
 |====================================================================
 
 
