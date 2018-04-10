@@ -77,12 +77,19 @@ Instructions for a user to execute requests against the API to see the service w
 Form to invoke the service and see the result.
 
 === Vert.x-specific Acceptance Criteria
+
 Pending team input.
+
 === Swarm-specific Acceptance Criteria
+
 Pending team input.
+
 === Boot-specific Acceptance Criteria
+
 Pending team input.
+
 === Node.js Acceptance Criteria
+
 Pending team input.
 
 == Integration Requirements
