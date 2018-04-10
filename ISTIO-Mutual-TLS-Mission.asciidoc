@@ -4,7 +4,7 @@
 [options="header"]
 |=== 
 |ID | Short Name
-|`000` | `istio-mutual-tls`
+|`108` | `istio-mutual-tls`
 |===
 
 [options="header"]
