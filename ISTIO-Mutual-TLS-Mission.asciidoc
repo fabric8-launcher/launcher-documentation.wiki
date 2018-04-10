@@ -34,10 +34,33 @@ In a microservice topology, not all services are intended to be invoked over the
 * link:https://istio.io/docs/concepts/security/mutual-tls.html[Mutual TLS]
 
 == Prerequisites
-_List any action that needs to be performed before the user can start working with the booster. This include configuration changes, installing additional components or dependencies (if required), deploying applications that are required for the booster application to work (such as deploying a database to the OpenShift project where the CRUD HTTP API will be deployed), etc._
+
+None.
 
 == Use Case
-_A detailed description of the use case, including CLI command examples_  
+
+. Open the Istio “TLS Mission” web page showing:
+.. 2 buttons:
+... Invoke Greeting Service
+... Invoke Name Service
+.. 1 status flag
+... Whether the name service may be invoked
+. Greeting service access is always permitted
+. Name service access, by default, is forbidden
+. User presses “Invoke Greeting Service”
+.. Gets greeting
+. User presses “Invoke Name Service”
+.. Gets Exception/Authorization HTTP 401 or 403 error
+... To be determined by runtime teams the appropriate response code
+. Use executes istioctl commands to allow access to the name service
+.. Status flag shows the name service may be invoked
+. User presses “Invoke Name Service”
+.. Gets Name
+. User executes istioctl commands to block access to the name service
+.. Status flag shows the name service may not be invoked
+. User presses “Invoke Name Service”
+.. Gets Exception/Authorization HTTP 401 or 403 error
+... To be determined by runtime teams the appropriate response code
 
 == Acceptance Criteria
 === Vert.x-specific Acceptance Criteria
