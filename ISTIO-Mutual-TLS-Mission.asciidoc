@@ -14,14 +14,24 @@
 |===
 
 == Description
-_A high-level description of what the mission enables the developer to do. This section describes the concepts and patterns implemented in the mission and includes some detail on how these patterns work together, as well as some information about the benefits or trade-offs of the implementations in question_
+This mission showcases Istio security concepts whereby access to services is controlled by the platform rather than independently by constituent applications.  
+
+Here we’ll outline how to apply a security policy that allows clients to obtain a greeting from a Greeting Service while forbidding direct access to the underlying implementation containing the greeting.  Further, we’ll explore how to change this policy on the fly to permit invocations directly upon the internal service.
+
 
 == User Problem
-_A short, high-level description of the intended purpose that could be achieved as part of the mission_
+In a microservice topology, not all services are intended to be invoked over the public internet.  In fact, opening access in this fashion often presents a security hole.  It is therefore far more prudent to restrict invocations only to known clients or dependent services.
 
 == Concepts and Architectural Patterns
-_A list of concepts, technologies and patterns applied or implemented in the mission._
-_Should be formatted as a bulleted list._
+
+* Security
+* Istio
+* Mutual TLS
+
+=== Related concepts from Istio documentation:
+
+* link:https://istio.io/docs/tasks/security[Security]
+* link:https://istio.io/docs/concepts/security/mutual-tls.html[Mutual TLS]
 
 == Prerequisites
 _List any action that needs to be performed before the user can start working with the booster. This include configuration changes, installing additional components or dependencies (if required), deploying applications that are required for the booster application to work (such as deploying a database to the OpenShift project where the CRUD HTTP API will be deployed), etc._
