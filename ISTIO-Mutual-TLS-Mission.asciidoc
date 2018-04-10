@@ -7,9 +7,10 @@
 |`000` | `istio-mutual-tls`
 |===
 
+[options="header"]
 |=== 
-|Group | Security
-|Owner | Gytis Trikleris
+|Group | Owner
+|Security | Gytis Trikleris
 |===
 
 == Description
