@@ -84,17 +84,13 @@ link:https://github.com/snowdrop/spring-boot-istio-tls-booster[Example Spring Bo
 
 == Acceptance Criteria
 
-Black box integration test, executed against the running application, validating the following actions:
-
-Client HTTP `GET` request to `$protocol://$hostname:$port/api/greeting` returns: `{ "content": "Hello, $entry" }` ...where `$entry` is a value returned from the name service.
-
-Index Page located at `$protocol://$hostname:$port/` contains:
-
-Mission description
-
-Information about and pointers to relevant code powering the implementation being used
-Instructions for a user to execute requests against the API to see the service working in action
-Form to invoke the service and see the result.
+. Booster web page contains mission description.
+. Click on 'invoke greeting service' returns an error when `greeting` service is outside service mesh and `name` service is inside service mesh.
+. Click on 'invoke greeting service' returns "Hello, World!" when both services are inside service mesh.
+. Click on 'invoke greeting service' returns "Hello, World!" when both services are inside service mesh and `sa-greeting` service account is required to access `name` service.
+. Click on 'invoke name service' returns an error when `greeting` service is outside service mesh and `name` service is inside service mesh.
+. Click on 'invoke name service' returns "World" when both services are inside service mesh.
+. Click on 'invoke name service' returns an error when both services are inside service mesh and `sa-greeting` service account is required to access `name` service.
 
 === Vert.x-specific Acceptance Criteria
 
