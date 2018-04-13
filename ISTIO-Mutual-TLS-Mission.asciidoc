@@ -37,30 +37,50 @@ In a microservice topology, not all services are intended to be invoked over the
 
 None.
 
-== Use Case
+== Booster Application
 
-. Open the Istio “TLS Mission” web page showing:
-.. 2 buttons:
-... Invoke Greeting Service
-... Invoke Name Service
-.. 1 status flag
-... Whether the name service may be invoked
-. Greeting service access is always permitted
-. Name service access, by default, is forbidden
-. User presses “Invoke Greeting Service”
-.. Gets greeting
-. User presses “Invoke Name Service”
-.. Gets Exception/Authorization HTTP 401 or 403 error
-... To be determined by runtime teams the appropriate response code
-. Use executes istioctl commands to allow access to the name service
-.. Status flag shows the name service may be invoked
-. User presses “Invoke Name Service”
-.. Gets Name
-. User executes istioctl commands to block access to the name service
-.. Status flag shows the name service may not be invoked
-. User presses “Invoke Name Service”
-.. Gets Exception/Authorization HTTP `401` or `403` error
-... To be determined by runtime teams the appropriate response code
+A dual-module application with a web page and a `greeting` service in one deployment and a `name` service in another deployment.
+
+`Name` service returns a configurable name string, by default - "World".
+
+`Greeting` service first gets a name from the `name` service and then returns a greeting message string - "Hello, ${name}!".
+
+Web page has a mission description and two sections with a button and a result field in each. Both buttons trigger a REST call to the `greeting` and `name` service respectively and display whatever is returned in their specific result fields.
+
+link:https://github.com/snowdrop/spring-boot-istio-tls-booster[Example Spring Boot implementation]
+
+== Use Cases
+
+=== Use case #1. Calling service is deployed outside of the service mesh
+. Deploy `name` service with an Istio sidecar injected.
+. Deploy `greeting` service without an Istio sidecar.
+. Open a booster web page via `greeting` service's route.
+. User clicks `Invoke` in a `name` service section.
+  .. Error message is displayed in a result field.
+. User clicks `Invoke` in a `greeting` service section.
+  .. Error message is displayed in a result field.
+. Undeploy the applications.
+
+=== Use case #2.1. All services are part of the service mesh
+. Deploy `name` service with an Istio sidecar injected.
+. Deploy `greeting` service with an Istio sidecar injected.
+. Open a booster web page via Istio ingress route.
+. User clicks 'Invoke' in a `name` service section.
+  .. "World" is displayed in a result field.
+. User clicks 'Invoke' in a `greeting` service section.
+  .. "Hello, World!" is displayed in a result field.
+. Undeploy the application.
+
+=== Use case #2.2. Only special service account can access a service
+. Deploy `name` service with an Istio sidecar injected.
+. Deploy `greeting` service with an Istio sidecar injected.
+. Configure Istio Mixer to require `sa-greeting` service account when accessing `name` service.
+. Open a booster web page via Istio ingress route.
+. User clicks 'Invoke' in a `name` service section.
+  .. Error message is displayed in a result field.
+. User clicks 'Invoke' in a `greeting` service section.
+  .. "Hello, World!" is displayed in a result field.
+. Undeploy the application.
 
 == Acceptance Criteria
 
