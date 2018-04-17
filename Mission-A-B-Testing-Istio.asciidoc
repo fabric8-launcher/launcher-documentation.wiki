@@ -1,33 +1,56 @@
-Istio A/B Testing Mission
-Group: Testing
-Owner: Lincoln Baxter, III
-Description
+= ISTIO A/B Testing Mission
+:toc:
+
+[options="header"]
+|===
+|Group | Owner
+|Testing | Lincoln Baxter, III
+|===
+
+
+[options="header"]
+|===
+|ID | Short Name
+|`000` | `foo`
+|===
+
+== Description
 This mission showcases the usage of Istio routing to create A/B testing functionality (alternatively blue/green deployments for production releases).
 
 We will demonstrate an A/B route, where a consumer is given access to either Service A or Service B depending on runtime conditions dictated by the Istio routing rules, and controlled by a web front-end (which could simulate an administrative operations user-interface, or automated deployment controller.)
 
-Example:  https://github.com/redhat-developer-demos/istio-tutorial#smart-routing-based-on-user-agent-header-canary-deployment 
+link:https://github.com/redhat-developer-demos/istio-tutorial#smart-routing-based-on-user-agent-header-canary-deployment[Example]
 
+// add link from original Gdoc
 Doc : Christian's blog comparing a/b and blue/green
-User Problem
+
+
+== User Problem
 In a microservice topology (MST), the problem of managing upgrades and rollouts of new functionality, or optimizing and incrementally testing alternate implementations becomes increasingly complex due to the increased complexity of the system as a whole. E.g. The more services participate in a microservices architecture, the most likely it will be that services will need to be independently upgraded and patched - this results in parts of the microservice architecture being unavailable unless traffic can be routed to alternate endpoints dynamically. The operations processes required to take down the entire system are not practical for systems beyond a simple design.
 
 During upgrades/rollouts of any given individual service in an MST, the goal of an A/B deployment (or A/B test) is to deploy two versions (A and B) of a service in parallel, then divert traffic either incrementally or via a cutover to the new version of the service once it becomes fully available. The older version remains running in case of deployment failure, and traffic can be restored to its original pattern if errors are detected.
 
 There are several benefits to this integration/deployment pattern. This prevents outage windows, and makes avoiding “the all night deployment” possible because updates can more reliably occur during normal working hours without disrupting system function. Due to the ease with which traffic can be re-routed, A/B routing also helps limit the duration of outages due to system failure that would traditionally only be restored by rolling back the newly deployed service to the prior version entirely.
-Concepts and Architectural Patterns
-Istio
-A/B deployments
-Application routing
-Runtime configuration changes
-Hot deployment
-Version control
-Prerequisites
+
+== Concepts and Architectural Patterns
+
+* Istio
+* A/B deployments
+* Application routing
+* Runtime configuration changes
+* Hot deployment
+* Version control
+
+== Prerequisites
 User has installed the booster onto an OpenShift 3.9+ instance with Istio 0.6+
 Web application to act as client UI. (Displays service responses in a text log.)
 Two different back-end service versions (deployments A and B) are up and running. Service A responds in ~300ms. Service B always responds in ~100ms. Message responses identify the recipient.
 Istio rules are defined to split the traffic according to a set percentage.
-Use Case
+
+
+== Use Case
+//add numbered list formatting
+
 User opens “Istio A/B Testing” demo application landing page.
 
 User is presented with three buttons at the top of the page.
@@ -63,42 +86,6 @@ User reads log and confirms that responses have started to (or completely) trans
 User may then reverse the action and restore traffic flow from Service B to Service A. (Reverse step 5, then proceed to repeat steps 6 and 7.)
 
 
-Questions
-Can Istio configuration be updated at runtime?
-Can we dynamically update Istio configuration from the application/Pod space/environment (e.g. from within the application itself)?
-
-= Mission Name
-:toc:
-
-[options="header"]
-|=== 
-|Group | Owner
-|_group name_ | _username_
-|===
-
-
-[options="header"]
-|=== 
-|ID | Short Name
-|`000` | `foo`
-|===
-
-== Description
-_A high-level description of what the mission enables the developer to do. This section describes the concepts and patterns implemented in the mission and includes some detail on how these patterns work together, as well as some information about the benefits or trade-offs of the implementations in question_
-
-== User Problem
-_A short, high-level description of the intended purpose that could be achieved as part of the mission_
-
-== Concepts and Architectural Patterns
-_A list of concepts, technologies and patterns applied or implemented in the mission._
-_Should be formatted as a bulleted list._
-
-== Prerequisites
-_List any action that needs to be performed before the user can start working with the booster. This include configuration changes, installing additional components or dependencies (if required), deploying applications that are required for the booster application to work (such as deploying a database to the OpenShift project where the CRUD HTTP API will be deployed), etc._
-
-== Use Case
-_A detailed description of the use case, including CLI command examples_  
-
 == Acceptance Criteria
 === Vert.x-specific Acceptance Criteria
 === Swarm-specific Acceptance Criteria
@@ -108,6 +95,9 @@ _A detailed description of the use case, including CLI command examples_
 == Tags
 == Notes
 
+Questions
+Can Istio configuration be updated at runtime?
+Can we dynamically update Istio configuration from the application/Pod space/environment (e.g. from within the application itself)?
 
 == Approval
 |=======
