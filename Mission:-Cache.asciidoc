@@ -1,10 +1,10 @@
-= Cache Service
+= Cache
 :toc:
 
 [options="header"]
 |=== 
 |ID | Short Name
-|`107` | `cache-service`
+|`107` | `cache`
 |===
 
 == Description
