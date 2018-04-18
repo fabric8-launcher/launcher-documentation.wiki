@@ -1,0 +1,90 @@
+= ISTIO Circuit Breaker Mission
+:toc:
+
+WARNING: This page is a WIP, pending finalization of changes to the original link:https://docs.google.com/document/d/1B1i6ft13LDGqwzRQHeKP07QENnkQAdlWRU6EQzIp-ak/edit#[Google Document].
+
+[options="header"]
+|===
+|Group | Owner
+|Circuit Breaker | Christophe Laprun
+|===
+
+
+[options="header"]
+|===
+|ID | Short Name
+|`110` | `istio-circuit-breaker`
+|===
+
+== Description
+This mission showcases how Istio can be used to implement the Circuit Breaker architectural pattern. Indeed, deploying the application in an Istio service mesh allows for some cross-cutting,
+application-wide concerns, such as introducing the Circuit Breaker pattern to protect some of the services that comprise the application, to be moved outside of the application itself. We will demonstrate this functionality by leaving the original application untouched and rather configure Istio to trip the Circuit Breaker when needed.
+
+The intent of this mission, thus, is to only add Istio configuration and procedure steps to demonstrate how Istio’s Circuit Breaker functionality operates without changes to the application. Since the original booster is unchanged, most of the original functionality (apart the functionality designed to trigger the original Circuit Breaker implementation) will be preserved.
+
+== User Problem
+See the link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Circuit-Breaker[Circuit Breaker Mission wiki page] for and in depth user problem description.
+
+Circuit breaking to protect sensitive services in a microservice application against cascading failure is a useful feature to have. However, implementing such support traditionally meant injecting a library (and supporting code) in your application, thus diluting the core functionality with operational concerns. Service meshes, and Istio more specifically, offer the option of moving such operational concerns outside of the application itself. It is therefore interesting to see how Istio’s approach to circuit breaking compares with the original approach leveraging Netflix’ Hystrix library.
+
+== Concepts and Architectural Patterns
+
+* Istio
+* Circuit Breaker
+* Application Routing
+* Runtime fallbacks
+* Fault tolerance
+* Disaster recovery
+* High availability
+* link:http://blog.christianposta.com/microservices/comparing-envoy-and-istio-circuit-breaking-with-netflix-hystrix/[Comparison between the Netflix Hystrix OSS Circuit Breaker and Istio Circuit Breaker implementations.]
+
+== Prerequisites
+
+* The initial Circuit Breaker booster application is deployed.
+* Istio is configured on the target cluster.
+* Initially, no Istio rule is applied to the application.
+
+
+== Use Case
+The mission will work outwardly in a similar way to the existing Circuit Breaker mission. The idea is then to demonstrate how enabling Istio / changing the Istio circuit breaker configuration impacts the application without having to modify or redeploy it.
+
+.No Istio configuration: normal interaction with the booster
+
+See the link:link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Circuit-Breaker[RHOAR Circuit Breaker mission] for the non-Istio use cases.
+
+.Initial Istio configuration: normal interaction with the booster
+
+With an initial Istio configuration that is more permissive than the existing Hystrix circuit breaker configuration, the booster is not impacted at all since the Istio Circuit Breaker will not open before the Hystrix one does.
+
+.Restrictive Istio configuration
+
+The operator changes the Istio CB configuration so that the configuration is now more restrictive than the existing Hystrix configuration. Istio link:https://istio.io/docs/concepts/traffic-management/handling-failures.html#faq[specifies] that, in the existence of several circuit breaker configurations in the application setup (e.g. having both Hystrix CB and Istio CB), the more restrictive CB will, very logically, be tripped first.
+This use case would then require the existing name service to stay in a non-failed state. Configuring the Istio CB so that it accepts 0 `maxConnections` should trip the Istio CB instantly and thus demonstrate that, even with the name service in a non-failed state, the CB switches to open.
+It is not clear, however, if such a configuration is accepted by Istio.
+
+
+== Acceptance Criteria
+=== Vert.x-specific Acceptance Criteria
+=== Swarm-specific Acceptance Criteria
+=== Boot-specific Acceptance Criteria
+=== Node.js Acceptance Criteria
+== Integration Requirements
+== Tags
+== Notes
+
+
+== Approval
+|=======
+|PM|https://github.com/<username>[Name]|&#x2610;
+|DevExp|https://github.com/<username>[Name]|&#x2610;
+|Vert.x|https://github.com/<usernname>[Name]|&#x2610;
+|WildFly Swarm|https://github.com/<username>[Name]|&#x2610;
+|Spring Boot|https://github.com/<username>[Name]|&#x2610;
+|Node.js|https://github.com/<username>[Name]|&#x2610;
+|QE|https://github.com/<username>[Name]|&#x2610;
+|Docs|https://github.com/<username>[Name]|&#x2610;
+|Architect|https://github.com/<username>[Name]|&#x2610;
+|=======
+
+// unchecked = &#x2610;
+// checked = &#x2611;
