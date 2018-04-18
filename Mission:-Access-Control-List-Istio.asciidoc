@@ -1,0 +1,104 @@
+= Mission Name
+:toc:
+
+[options="header"]
+|===
+|Group | Owner(s)
+|Security | Christophe Laprun & Lincoln Baxter, III
+|===
+
+
+[options="header"]
+|===
+|ID | Short Name
+|`111` | `istio-acl`
+|===
+
+== Description
+
+This mission showcases how Istio’s link:https://istio.io/docs/concepts/security/rbac.html[Role-Based Access Control (RBAC)] architecture can be used to restrict access to services in the context of a microservice topology.
+
+We’ll outline how to apply a security policy that allows some clients to obtain a greeting from a Greeting Service while forbidding direct access to the underlying implementation.  Further, we’ll explore how to change this policy on the fly to permit invocations directly upon the internal service from those same clients.
+
+
+== User Problem
+
+In a microservice topology, it is vital to be able to control how services interact with one another with respect to actions they can perform. In particular, restricting access to certain services might be crucial for the overall security of the application so that sensitive data is only exposed through specific services. Additionally, it is beneficial to control which services (or endpoints thereof) users (or groups of users) can access.
+
+Controlling all these access rules can become quickly difficult to maintain if these rules are encoded within each service; some rules might be even difficult to maintain without a bird’s eye view of the interaction. It is therefore quite interesting to be able to define access control rules at the service-mesh level, so that rules are externalized from the application and can not only evolve without requiring application changes (most of the time) and also have a fine-grained control over the entire interaction.
+
+
+== Concepts and Architectural Patterns
+
+* Istio
+* Security
+* Microservices architecture
+* Access Control Lists
+* link:https://istio.io/docs/tasks/security/basic-access-control.html#access-control-using-whitelists[Whitelists]/Blacklists
+* link:https://istio.io/docs/concepts/security/rbac.html[Role-based Access Control] (link:https://istio.io/docs/reference/config/istio.rbac.v1alpha1.html[RBAC specification])
+
+== Prerequisites
+* User has installed the booster onto an OpenShift 3.9+ instance with Istio 0.6+
+* Web application to act as client UI. (Displays controls, and service responses in a text log.)
+* Two different back-end services version (Greeting Service and Name Service) are up and running.
+* Istio rules are defined to control access to each service percentage.
+
+== Use Case
+
+. Open the Istio _ACL Mission_ web page showing:
+.. 3 buttons:
+... Invoke Greeting Service
+... Invoke Name Service
+... Toggle roles
+.. 1 status indicator
+... Displays role status
+.. 1 request log
+... Displays service call HTTP responses as received
+. Greeting service access is always permitted
+. Name service access, by default, is forbidden to users without a given role.
+. User presses _Invoke Greeting Service_
+.. Gets greeting
+. User presses _Invoke Name Service_
+.. Gets Exception/Authorization HTTP 401 or 403 error
+... To be determined by runtime teams the appropriate response code
+. User toggles role on
+. User presses _Invoke Name Service_
+.. Gets name
+. User toggles role off
+.. User presses _Invoke Name Service_ (repeat step 5, HTTP 401 or 403)
+. User executes `istioctl` commands to allow access to the name service
+.. Status flag shows the name service may be invoked
+. User presses _Invoke Name Service_
+.. Gets Name
+. User executes `istioctl` commands to block access to the name service
+.. Status flag shows the user is not in the appropriate role
+. User presses _Invoke Name Service_
+.. Gets Exception/Authorization HTTP 401 or 403 error
+... To be determined by runtime teams the appropriate response code
+
+
+== Acceptance Criteria
+=== Vert.x-specific Acceptance Criteria
+=== Swarm-specific Acceptance Criteria
+=== Spring Boot-specific Acceptance Criteria
+=== Node.js Acceptance Criteria
+== Integration Requirements
+== Tags
+== Notes
+
+
+== Approval
+|=======
+|PM|https://github.com/<username>[Name]|&#x2611;
+|DevExp|https://github.com/<username>[Name]|&#x2611;
+|Vert.x|https://github.com/<usernname>[Name]|&#x2611;
+|WildFly Swarm|https://github.com/<username>[Name]|&#x2611;
+|Spring Boot|https://github.com/<username>[Name]|&#x2611;
+|Node.js|https://github.com/<username>[Name]|&#x2611;
+|QE|https://github.com/<username>[Name]|&#x2611;
+|Docs|https://github.com/<username>[Name]|&#x2611;
+|Architect|https://github.com/<username>[Name]|&#x2610;
+|=======
+
+// unchecked = &#x2610;
+// checked = &#x2611;
