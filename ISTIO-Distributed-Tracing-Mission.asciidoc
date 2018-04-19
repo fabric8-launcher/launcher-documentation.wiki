@@ -4,7 +4,7 @@
 [options="header"]
 |=== 
 |ID | Short Name
-|`108` | `istio-distributed-tracing`
+|`109` | `istio-distributed-tracing`
 |===
 
 [options="header"]
