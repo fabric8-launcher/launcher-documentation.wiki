@@ -1,0 +1,43 @@
+= ISTIO Distributed Tracing mission
+:toc:
+
+[options="header"]
+|=== 
+|ID | Short Name
+|`108` | `istio-distributed-tracing`
+|===
+
+[options="header"]
+|=== 
+|Group | Owner
+|Security | Georgios Andrianakis
+|===
+
+== Description
+This mission showcases Istio security concepts whereby access to services is controlled by the platform rather than independently by constituent applications.  
+
+Here we’ll outline how to apply a security policy that allows clients to obtain a greeting from a Greeting Service while forbidding direct access to the underlying implementation containing the greeting.  Further, we’ll explore how to change this policy on the fly to permit invocations directly upon the internal service.
+
+
+== User Problem
+In a microservice topology, not all services are intended to be invoked over the public internet.  In fact, opening access in this fashion often presents a security hole.  It is therefore far more prudent to restrict invocations only to known clients or dependent services.
+
+== Concepts and Architectural Patterns
+
+* Distributed Tracing
+* Istio
+
+=== Related concepts from Istio documentation:
+
+* link:https://istio.io/docs/tasks/telemetry/distributed-tracing.html[Distributed Tracing]
+
+== Prerequisites
+The applications deployed to the Service Mesh need to be properly instrumented. At the very least, instrumentation consists of propagating the proper HTTP headers when making requests between microservices.
+There are two options here:
+
+. Manual instrumentation where the developer of each service needs to take care to propagate the HTTP headers to all downstream calls
+. Use a library to auto-magically perform the instrumentation
+These libraries in addition to propagating headers, also create new spans for each application component they instrument
+
+The second option besides making the code of each service much cleaner, also yields the additional benefit of providing extra insight into the inner workings of the application. When the library reports it’s spans to the same collector as the Envoy proxy does, a complete picture of the paths an incoming HTTP request follows can be deduced.
+https://medium.com/jaegertracing/using-opentracing-with-istio-envoy-d8a4246bdc15[This] blog post provides a wealth of details.
