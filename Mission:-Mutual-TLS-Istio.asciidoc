@@ -105,12 +105,14 @@ This scenario demonstrates Istio’s RBAC feature where specific service roles a
 . Booster’s web page contains mission description.
 . Mutual TLS acceptance criteria.
     .. Greeting service is outside service mesh and name service is inside service mesh.
-        ... Click on 'invoke greeting service' returns an error.
+        ... "Invoke" click returns an error.
     .. Greeting and name services are inside service mesh.
-        ... Click on 'invoke greeting service' returns "Hello, World!”.
+        ... "Invoke" click returns "Hello, World!”.
 . Access control acceptance criteria (label and service account is required to access name service).
-    .. Click on 'invoke greeting service' returns "Hello, World!".
-    .. Click on 'invoke name service' returns an error.
+    .. `rule/block-greeting-service.yml` enabled
+        ... "Invoke" click returns an error.
+    .. `rule/require-service-account-and-label.yml` enabled
+        ... "Invoke" click returns "Hello, World!".
 . RBAC acceptance criteria
     .. With enabled RBAC but no service roles
         ... Web page access fails with RBAC error.
@@ -118,12 +120,10 @@ This scenario demonstrates Istio’s RBAC feature where specific service roles a
         ... `/api/name` request fails with RBAC error.
     .. With enabled RBAC and greeting-viewer role
         ... Web page can be accessed.
-        ... Click on ‘invoke greeting service’ fails to access name service.
-        ... Click on ‘invoke name service` fails with RBAC error.
+        ... "Invoke" click returns a 403 error.
     .. With enabled RBAC, greeting-viewer and name-viewer roles
         ... Web page can be accessed.
-        ... Click on ‘invoke greeting service’ returns “Hello, World!”.
-        ... Click on ‘invoke name service’ fails with RBAC error.
+        ... "Invoke" click returns “Hello, World!”.
 
 === Vert.x-specific Acceptance Criteria
 
