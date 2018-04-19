@@ -14,9 +14,7 @@
 |===
 
 == Description
-This mission showcases Istio security concepts whereby access to services is controlled by the platform rather than independently by constituent applications.  
-
-Here we’ll outline how to apply a security policy that allows clients to obtain a greeting from a Greeting Service while forbidding direct access to the underlying implementation containing the greeting.  Further, we’ll explore how to change this policy on the fly to permit invocations directly upon the internal service.
+This mission showcases the interaction of Distributed Tracing capabilities of Istio and properly instrumented microservices.
 
 
 == User Problem
