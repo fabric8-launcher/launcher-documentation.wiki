@@ -65,7 +65,7 @@ This scenario demonstrates a mutual transport level security between the service
 . Click "Invoke" button. You should see "Hello, World!" message in a result box.
 . Modify greeting service's deployment to not inject Istio sidecar. Do that by setting all `sidecar.istio.io/inject` annotation values to `false` in the greeting service's deployment configuration.
   .. `oc edit deploymentconfigs/<greeting deployment name>`
-. Open booster's web page via greeting service's route. We cannot access it via Istio ingress any more, because this service is not longer part of the service mesh.
+. Open booster's web page via greeting service's route. We cannot access it via Istio ingress any more, because this service is no longer part of the service mesh.
   .. `echo http://$(oc get route <greeting route name> -o jsonpath='{.spec.host}{"\n"}' -n istio-mutual-tls)/`
 . Greeting service invocation will fail with a reset connection, because the greeting service has to be inside a service mesh in order to access the name service.
 
