@@ -93,13 +93,28 @@ This scenario demonstrates Istio’s RBAC feature where specific service roles a
 
 == Acceptance Criteria
 
-. Booster web page contains mission description.
-. Click on 'invoke greeting service' returns an error when `greeting` service is outside service mesh and `name` service is inside service mesh.
-. Click on 'invoke greeting service' returns "Hello, World!" when both services are inside service mesh.
-. Click on 'invoke greeting service' returns "Hello, World!" when both services are inside service mesh and `sa-greeting` service account is required to access `name` service.
-. Click on 'invoke name service' returns an error when `greeting` service is outside service mesh and `name` service is inside service mesh.
-. Click on 'invoke name service' returns "World" when both services are inside service mesh.
-. Click on 'invoke name service' returns an error when both services are inside service mesh and `sa-greeting` service account is required to access `name` service.
+. Booster’s web page contains mission description.
+. Mutual TLS acceptance criteria.
+    .. Greeting service is outside service mesh and name service is inside service mesh.
+        ... Click on 'invoke greeting service' returns an error.
+    .. Greeting and name services are inside service mesh.
+        ... Click on 'invoke greeting service' returns "Hello, World!”.
+. Access control acceptance criteria (label and service account is required to access name service).
+    .. Click on 'invoke greeting service' returns "Hello, World!".
+    .. Click on 'invoke name service' returns an error.
+. RBAC acceptance criteria
+    .. With enabled RBAC but no service roles
+        ... Web page access fails with RBAC error.
+        ... `/api/greeting` request fails with RBAC error.
+        ... `/api/name` request fails with RBAC error.
+    .. With enabled RBAC and greeting-viewer role
+        ... Web page can be accessed.
+        ... Click on ‘invoke greeting service’ fails to access name service.
+        ... Click on ‘invoke name service` fails with RBAC error.
+    .. With enabled RBAC, greeting-viewer and name-viewer roles
+        ... Web page can be accessed.
+        ... Click on ‘invoke greeting service’ returns “Hello, World!”.
+        ... Click on ‘invoke name service’ fails with RBAC error.
 
 === Vert.x-specific Acceptance Criteria
 
