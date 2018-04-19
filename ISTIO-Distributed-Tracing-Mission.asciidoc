@@ -47,6 +47,8 @@ https://medium.com/jaegertracing/using-opentracing-with-istio-envoy-d8a4246bdc15
 We simply reuse the standard `greeting_service` -> `name_service` provided by other boosters.
 The only difference is that we manually add the necessary plumbing for propagation of the Tracing HTTP Headers.
 
+TODO -> Add the necessary steps from README of the mission
+
 == Results
 
 The user should see a traces looking like the following image:
