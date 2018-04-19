@@ -27,15 +27,20 @@ In a microservice topology, not all services are intended to be invoked over the
 * Security
 * Istio
 * Mutual TLS
+* RBAC
 
 === Related concepts from Istio documentation:
 
 * link:https://istio.io/docs/tasks/security[Security]
 * link:https://istio.io/docs/concepts/security/mutual-tls.html[Mutual TLS]
+* link:https://istio.io/docs/concepts/security/rbac.html[RBAC]
 
 == Prerequisites
 
-None.
+. OpenShift cluster running with Istio and authentication.
+. Automatic sidecar injection is enabled.
+. `oc` is available and is logged in to the cluster.
+. `oc` has permissions to create namespaces, service accounts and grant them permissions.
 
 == Booster Application
 
@@ -51,36 +56,40 @@ link:https://github.com/snowdrop/spring-boot-istio-tls-booster[Example Spring Bo
 
 == Use Cases
 
-=== Use case #1. Calling service is deployed outside of the service mesh
-. Deploy `name` service with an Istio sidecar injected.
-. Deploy `greeting` service without an Istio sidecar.
-. Open a booster web page via `greeting` service's route.
-. User clicks `Invoke` in a `name` service section.
-  .. Error message is displayed in a result field.
-. User clicks `Invoke` in a `greeting` service section.
-  .. Error message is displayed in a result field.
-. Undeploy the applications.
+=== Scenario #1. Mutual TLS
+This scenario demonstrates a mutual transport level security between the services.
 
-=== Use case #2.1. All services are part of the service mesh
-. Deploy `name` service with an Istio sidecar injected.
-. Deploy `greeting` service with an Istio sidecar injected.
-. Open a booster web page via Istio ingress route.
-. User clicks 'Invoke' in a `name` service section.
-  .. "World" is displayed in a result field.
-. User clicks 'Invoke' in a `greeting` service section.
-  .. "Hello, World!" is displayed in a result field.
-. Undeploy the application.
+. Deploy a name service inside the service mesh
+. Deploy a greeting service outside the service mesh
+. Open a booster’s web page via greeting service’s route
+. Greeting service invocation will fail with a reset connection, because the greeting service has to be inside a service mesh in order to access the name service.
+. Deploy a greeting service inside the service mesh
+. Open a booster’s web page via Istio ingress route
+. Both greeting and name invocations will succeed.
 
-=== Use case #2.2. Only special service account can access a service
-. Deploy `name` service with an Istio sidecar injected.
-. Deploy `greeting` service with an Istio sidecar injected.
-. Configure Istio Mixer to require `sa-greeting` service account when accessing `name` service.
-. Open a booster web page via Istio ingress route.
-. User clicks 'Invoke' in a `name` service section.
-  .. Error message is displayed in a result field.
-. User clicks 'Invoke' in a `greeting` service section.
-  .. "Hello, World!" is displayed in a result field.
-. Undeploy the application.
+=== Scenario #2. Access control
+This scenario demonstrates access control when using mutual TLS. In order to access a name service, calling service has to have a specific label and a service account name.
+
+. Deploy a name service inside the service mesh
+. Deploy a greeting service inside the service mesh
+. Open a booster’s web page via Istio ingress route
+. Both greeting and name invocations will succeed.
+. Configure Istio Mixer to control access to the name service
+. Now only greeting service invocation will succeed while direct access to the name service will be denied.
+
+=== Scenario #3. Role based access control
+This scenario demonstrates Istio’s RBAC feature where specific service roles are configured to access greeting and name services.
+
+. Deploy a name service inside the service mesh
+. Deploy a greeting service inside the service mesh
+. Open a booster’s web page via Istio ingress route
+. Both greeting and name invocations will succeed.
+. Enable RBAC (RBAC will be configured with 5s cache)
+. Since there are no access rules configured yet, all requests (including the web page) will fail.
+. Allow public access to the greeting web page and service
+. Now web page will be accessible, but greeting service will still fail. It is because any access to the name service is still blocked.
+. Allow greeting service to access the name service
+. Now greeting service invocation will succeed and direct name service invocation will fail.
 
 == Acceptance Criteria
 
