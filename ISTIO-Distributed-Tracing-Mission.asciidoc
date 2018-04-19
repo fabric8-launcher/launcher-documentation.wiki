@@ -14,14 +14,14 @@
 |===
 
 == Description
-This mission showcases the interaction of Distributed Tracing capabilities of Istio and properly instrumented microservices.
+This mission showcases the interaction of Distributed Tracing capabilities of Istio and properly instrumented microservices running in the Service Mesh.
 
 
 == User Problem
-In a microservice topology, where a single incoming HTTP call to the cluster could end up calling a host of other services, getting insights on the interactions of the individual services and performing debugging becomes complicated.
+In a microservice topology, where an incoming HTTP call to the cluster / service-mesh could end up calling a host of other services, getting insights on the interactions of the individual services and performing debugging becomes complicated.
 
-Distributed tracing provides developers and operators the ability to gain insights on these interactions.
-Istio provides some Distributed Tracing features out of the box but also places a small requirement (the propagation of special HTTP headers) on applications deployed in the Service Mesh in order to fully realize the benefits of Distributed Tracing.
+Distributed tracing provides developers and operators the ability to gain insights on the potentially complex  interactions between microservices by painting a picture of what they look like in a graph form.
+Istio provides some Distributed Tracing features out of the box by integrating seamlessly with Jaeger and Zipkin, but also places a small requirement / burden (being the propagation of special tracing related HTTP headers) on applications deployed in the Service Mesh in order to fully realize the benefits of Distributed Tracing.
 
 == Concepts and Architectural Patterns
 
@@ -39,8 +39,7 @@ There are two options here:
 . Manual instrumentation where the developer of each service needs to take care to propagate the HTTP headers to all downstream calls
 . Use a library to auto-magically perform the instrumentation
 
-
-https://medium.com/jaegertracing/using-opentracing-with-istio-envoy-d8a4246bdc15[This] blog post provides a wealth of details.
+The reason each application in the service-mesh needs to be instrumented for Distributed Tracing, is that in order to properly determine the relation between services (which service called which - or more formally what the nodes of the call DAG are), special metadata needs to propagated to each service, from the beginning of the lifecycle of an incoming to request to the moment that the request is served to the external client.
 
 
 == Use Cases
