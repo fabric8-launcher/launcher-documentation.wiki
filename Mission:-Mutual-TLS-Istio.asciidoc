@@ -16,11 +16,11 @@
 == Description
 This mission showcases Istio security concepts whereby access to services is controlled by the platform rather than independently by constituent applications.  
 
-Here we’ll outline how to apply a security policy that allows clients to obtain a greeting from a Greeting Service while forbidding direct access to the underlying implementation containing the greeting.  Further, we’ll explore how to change this policy on the fly to permit invocations directly upon the internal service.
+Here we’ll outline how to apply a security policy that allows clients to obtain a greeting from a Greeting Service while forbidding direct access to the underlying implementation. Further, we’ll explore different ways to change this policy on the fly.
 
 
 == User Problem
-In a microservice topology, not all services are intended to be invoked over the public internet.  In fact, opening access in this fashion often presents a security hole.  It is therefore far more prudent to restrict invocations only to known clients or dependent services.
+In a microservice topology, not all services are intended to be invoked over the public internet.  In fact, opening access in this fashion often presents a security hole. It is therefore far more prudent to restrict invocations only to known clients or dependent services.
 
 == Concepts and Architectural Patterns
 
@@ -50,7 +50,7 @@ A dual-module application with a web page and a `greeting` service in one deploy
 
 `Greeting` service first gets a name from the `name` service and then returns a greeting message string - "Hello, ${name}!".
 
-Web page has a mission description and two sections with a button and a result field in each. Both buttons trigger a REST call to the `greeting` and `name` service respectively and display whatever is returned in their specific result fields.
+Web page has a mission description and a button with a result field. Buttons trigger a REST call to the `greeting` service and displays whatever is returned in the result field.
 
 link:https://github.com/snowdrop/spring-boot-istio-tls-booster[Example Spring Boot implementation]
 
@@ -59,34 +59,46 @@ link:https://github.com/snowdrop/spring-boot-istio-tls-booster[Example Spring Bo
 === Scenario #1. Mutual TLS
 This scenario demonstrates a mutual transport level security between the services.
 
-. Deploy the services
-. Open booster’s web page via Istio ingress route
-. Both greeting and name invocations will succeed.
-. Modify greeting service's deployment to not inject Istio sidecar
-. Open booster’s web page via greeting service’s route
-. Greeting service invocation will fail with a reset connection, because the greeting service has to be inside a service mesh in order to access the name service..
+. Deploy the services with FMP or S2I
+. Open booster’s web page via Istio ingress route.
+  .. `echo http://$(oc get route istio-ingress -o jsonpath='{.spec.host}{"\n"}' -n istio-system)/`
+. Click "Invoke" button. You should see "Hello, World!" message in a result box.
+. Modify greeting service's deployment to not inject Istio sidecar. Do that by setting all `sidecar.istio.io/inject` annotation values to `false` in the greeting service's deployment configuration.
+  .. `oc edit deploymentconfigs/<greeting deployment name>`
+. Open booster's web page via greeting service's route. We cannot access it via Istio ingress any more, because this service is not longer part of the service mesh.
+  .. `echo http://$(oc get route <greeting route name> -o jsonpath='{.spec.host}{"\n"}' -n istio-mutual-tls)/`
+. Greeting service invocation will fail with a reset connection, because the greeting service has to be inside a service mesh in order to access the name service.
 
 === Scenario #2. Access control
-This scenario demonstrates access control when using mutual TLS. In order to access a name service, calling service has to have a specific label and a service account name.
+This scenario demonstrates access control when using mutual TLS.
 
-. Deploy the services
-. Open booster’s web page via Istio ingress route
-. Both greeting and name invocations will succeed.
-. Configure Istio Mixer to control access to the name service
-. Now only greeting service invocation will succeed while direct access to the name service will be denied.
+. Deploy the services with FMP or S2I
+. Open booster’s web page via Istio ingress route.
+  .. `echo http://$(oc get route istio-ingress -o jsonpath='{.spec.host}{"\n"}' -n istio-system)/`
+. Click "Invoke" button. You should see "Hello, World!" message in a result box.
+. Configure Istio Mixer to block greeting service from accessing name service. `rules/block-greeting-service.yml` configures a denier with a rule to block a request from a greeting to a name service.
+  .. `oc apply -f rules/block-greeting-service.yml`
+. Click 'Invoke' button. You should see an HTTP 403 error, because the greeting service request to the name service has failed.
+. Now configure Istio Mixer to only allow requests to a name service from a greeting service with an `sa-greeting` service account. This rule works in the same way as the previous one, just has a different matcher.
+  .. `oc apply -f rules/require-service-account-and-label.yml`
+. Click 'Invoke' button. You should see "Hello, World!" message. This requests chain works, because greeting service is deployed with a service account `sa-greeting`.
 
 === Scenario #3. Role based access control
 This scenario demonstrates Istio’s RBAC feature where specific service roles are configured to access greeting and name services.
 
-. Deploy the services
-. Open booster’s web page via Istio ingress route
-. Both greeting and name invocations will succeed.
-. Enable RBAC (RBAC will be configured with 5s cache)
-. Since there are no access rules configured yet, all requests (including the web page) will fail.
-. Allow public access to the greeting web page and service
-. Now web page will be accessible, but greeting service will still fail. It is because any access to the name service is still blocked.
-. Allow greeting service to access the name service
-. Now greeting service invocation will succeed and direct name service invocation will fail.
+. Deploy the services with FMP or S2I
+. Open booster’s web page via Istio ingress route.
+  .. `echo http://$(oc get route istio-ingress -o jsonpath='{.spec.host}{"\n"}' -n istio-system)/`
+. Click "Invoke" button. You should see "Hello, World!" message in a result box.
+. Enable RBAC. `rules/enable-rbac.yml` configures RBAC checks for `istio-mutual-tls` namespace with 5s cache.
+  .. `oc create -f rules/enable-rbac.yml`
+. Since there are no access rules configured yet, all requests (including the web page) will fail with a RBAC error.
+. Allow public access to the greeting web page and service. `rules/greeting-rbac.yml` creates a `greeting-viewer` role able to execute GET requests on a greeting service and binds it to a "*" user, which means that everybody can access it.
+  .. `oc create -f rules/greeting-rbac.yml`
+. Now web page will be accessible, but greeting service will still fail with a 403 error. It is because any access to the name service is still forbidden.
+. Allow greeting service to access the name service. `rules/name-rbac.yml` creates a `name-viewer` role able to execute GET requests on a name service and binds it to a `cluster.local/ns/istio-mutual-tls/sa/sa-greeting` user, which is used by a greeting service.
+  .. `oc create -f rules/name-rbac.yml`
+. Click "Invoke" button. You should see "Hello, World!" message in a result box.
 
 == Acceptance Criteria
 
