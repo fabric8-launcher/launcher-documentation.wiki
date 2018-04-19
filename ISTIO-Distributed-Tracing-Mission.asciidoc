@@ -40,4 +40,11 @@ There are two options here:
 .. These libraries in addition to propagating headers, also create new spans for each application component they instrument
 
 The second option besides making the code of each service much cleaner, also yields the additional benefit of providing extra insight into the inner workings of the application. When the library reports it’s spans to the same collector as the Envoy proxy does, a complete picture of the paths an incoming HTTP request follows can be deduced.
+
 https://medium.com/jaegertracing/using-opentracing-with-istio-envoy-d8a4246bdc15[This] blog post provides a wealth of details.
+
+
+== Use Cases
+
+We simply reuse the standard greeting_service -> name_service provided by other boosters.
+The only difference is that we add the necessary plumbing for propagation of the Tracing HTTP Headers.
