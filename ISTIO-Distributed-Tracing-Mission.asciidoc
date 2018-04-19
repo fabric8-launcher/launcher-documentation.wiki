@@ -20,8 +20,9 @@ This mission showcases the interaction of Distributed Tracing capabilities of Is
 == User Problem
 In a microservice topology, where an incoming HTTP call to the cluster / service-mesh could end up calling a host of other services, getting insights on the interactions of the individual services and performing debugging becomes complicated.
 
-Distributed tracing provides developers and operators the ability to gain insights on the potentially complex  interactions between microservices by painting a picture of what they look like in a graph form.
-Istio provides some Distributed Tracing features out of the box by integrating seamlessly with Jaeger and Zipkin, but also places a small requirement / burden (being the propagation of special tracing related HTTP headers) on applications deployed in the Service Mesh in order to fully realize the benefits of Distributed Tracing.
+Distributed tracing gives developers and operators the ability to gain insights on the potentially complex  interactions between microservices by painting a picture of what they look like in a graph form.
+
+Istio facilitates the usage of Distributed Tracing by integrating seamlessly with Jaeger and Zipkin, but also places a small requirement / burden (being the propagation of special tracing related HTTP headers) on applications deployed in the Service Mesh in order to fully realize the benefits of Distributed Tracing.
 
 == Concepts and Architectural Patterns
 
@@ -33,21 +34,35 @@ Istio provides some Distributed Tracing features out of the box by integrating s
 * link:https://istio.io/docs/tasks/telemetry/distributed-tracing.html[Distributed Tracing]
 
 == Prerequisites
-The applications deployed to the Service Mesh need to be properly instrumented. At the very least, instrumentation consists of propagating the proper HTTP headers when making requests between microservices.
+
+=== General Distributed Tracing prerequisites 
+The applications deployed to the service-mesh need to be properly instrumented. 
+
+At the very least, instrumentation consists of propagating the proper HTTP headers when making requests between microservices.
 There are two options here:
 
 . Manual instrumentation where the developer of each service needs to take care to propagate the HTTP headers to all downstream calls
 . Use a library to auto-magically perform the instrumentation
 
-The reason each application in the service-mesh needs to be instrumented for Distributed Tracing, is that in order to properly determine the relation between services (which service called which - or more formally what the nodes of the call DAG are), special metadata needs to propagated to each service, from the beginning of the lifecycle of an incoming to request to the moment that the request is served to the external client.
+The reason each application in the service-mesh needs to be instrumented for Distributed Tracing, is that in order to properly determine the relation between services (which service called which - or more formally what the nodes of the call DAG are), special metadata needs to propagated through each HTTP call, from the beginning of the life cycle of an incoming to request to the moment that the request is served to the external client.
 
+=== Booster Prerequisites
 
-== Use Cases
+. OpenShift cluster running with Istio installed.
+. Automatic sidecar injection is enabled.
+. `oc` is available and is logged in to the cluster.
 
-We simply reuse the standard `greeting_service` -> `name_service` provided by other boosters.
-The only difference is that we manually add the necessary plumbing for propagation of the Tracing HTTP Headers.
+== Booster Application
 
-TODO -> Add the necessary steps from README of the mission
+A dual-module application with a web page and a `greeting` service in one deployment and a `cutename` service in another deployment.
+
+`Name` service returns a random, name string.
+
+`Greeting` service first gets a name from the `cutename` service and then returns a greeting message string - "Hello, ${name}!".
+
+Web page has a mission description, a button and a result field. The buttons trigger a REST call to the `greeting` which results in the result field being updated with result of the HTTP call.
+
+link:https://github.com/snowdrop/spring-boot-istio-distributed-tracing-booster[Example Spring Boot implementation]
 
 == Results
 
