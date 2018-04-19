@@ -48,7 +48,7 @@ The reason each application in the service-mesh needs to be instrumented for Dis
 
 === Booster Prerequisites
 
-. OpenShift cluster running with Istio installed.
+. OpenShift cluster running with Istio installed along with the Jaeger.
 . Automatic sidecar injection is enabled.
 . `oc` is available and is logged in to the cluster.
 
@@ -63,6 +63,13 @@ A dual-module application with a web page and a `greeting` service in one deploy
 Web page has a mission description, a button and a result field. The buttons trigger a REST call to the `greeting` which results in the result field being updated with result of the HTTP call.
 
 link:https://github.com/snowdrop/spring-boot-istio-distributed-tracing-booster[Example Spring Boot implementation]
+
+== Use Case
+
+. User opens the web page (whose URL can be obtained according to the README instructions)
+. User clicks on the Invoke button
+. Result is displayed in the results field
+. User finds the traces resulting from the call (by following the instructions on the web page)
 
 == Results
 
