@@ -46,21 +46,19 @@ Circuit breaking to protect sensitive services in a microservice application aga
 
 
 == Use Case
-The mission will work outwardly in a similar way to the existing Circuit Breaker mission. The idea is then to demonstrate how enabling Istio / changing the Istio circuit breaker configuration impacts the application without having to modify or redeploy it.
+Since the Istio's Circuit Breaker works significantly differently from the Hystrix's one, we modified the application to make it more demonstrable. The application still invokes the `greeting` service which in turns calls the `name` service. However, the user interface is now configured to trigger concurrent calls to the `name` service. The user can change the number of concurrent calls using an input field from 1 to 20, 10 being the default. Instead of a single invocation, the application now present two buttons to start continuous calls using the configured concurrency level to the `greeting` service and stop them, respectively. The output of calls has been changed to show which "thread" performed the concurrent calls. This is also highlighted using colors for each "thread". Of note, we also removed the ability to fail the `name` service since this functionality is not used in this mission. We also removed the display of the state of the Circuit Breaker since Istio currently doesn't provide a definitive way to query it and it can only be inferred from the returned error code. The idea is then to demonstrate how enabling / changing the Istio's Circuit Breaker configuration impacts the application without having to modify or redeploy it.
 
-.No Istio configuration: normal interaction with the booster
+=== No Istio configuration: normal interaction with the booster
 
-See the link:link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Circuit-Breaker[RHOAR Circuit Breaker mission] for the non-Istio use cases.
+Clicking on `Start` button starts concurrent invocations to the `name` service. All requests should go through as expected.
 
-.Initial Istio configuration: normal interaction with the booster
+=== Initial Istio configuration: normal interaction with the booster
 
-With an initial Istio configuration that is more permissive than the existing Hystrix circuit breaker configuration, the booster is not impacted at all since the Istio Circuit Breaker will not open before the Hystrix one does.
+The initial configuration allows 100 concurrent connections to the name service. Since the UI restricts the number of concurrent calls to 20, there should be no change in behavior.
 
-.Restrictive Istio configuration
+=== Restrictive Istio configuration
 
-The operator changes the Istio CB configuration so that the configuration is now more restrictive than the existing Hystrix configuration. Istio link:https://istio.io/docs/concepts/traffic-management/handling-failures.html#faq[specifies] that, in the existence of several circuit breaker configurations in the application setup (e.g. having both Hystrix CB and Istio CB), the more restrictive CB will, very logically, be tripped first.
-This use case would then require the existing name service to stay in a non-failed state. Configuring the Istio CB so that it accepts 0 `maxConnections` should trip the Istio CB instantly and thus demonstrate that, even with the name service in a non-failed state, the CB switches to open.
-It is not clear, however, if such a configuration is accepted by Istio.
+The operator changes the Istio CB configuration so that the configuration now only allows 1 concurrent connections. Instead of seeing all the calls go through, we now observe fallback messages, which should also be highlighted in an obvious way. Additionally, statistics about number successful vs. failed calls should be computed and displayed to explain the "statistical" nature of the Istio Circuit Breaker.
 
 
 == Acceptance Criteria
