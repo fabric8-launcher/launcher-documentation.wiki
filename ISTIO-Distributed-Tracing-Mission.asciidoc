@@ -67,10 +67,12 @@ link:https://github.com/snowdrop/spring-boot-istio-distributed-tracing-booster[E
 == Use Case
 
 . The application is deployed via FMP os s2i (according to the https://github.com/snowdrop/spring-boot-istio-distributed-tracing-booster/blob/master/README.md#deploy-project[README] instructions)
-. User opens the web page
-.. `echo http://$(oc get route istio-ingress -o jsonpath='{.spec.host}{"\n"}' -n istio-system)/greeting`
+. User opens the web page. The URL to open can be obtained by executing the following
+  
+  echo http://$(oc get route istio-ingress -o jsonpath='{.spec.host}{"\n"}' -n istio-system)/greeting
+
 . User clicks on the Invoke button
-. Result is displayed in the results field
+. The result of the HTTP call is displayed in the results field
 . User finds the traces resulting from the call (by following the instructions on the web page)
 
 == Results
