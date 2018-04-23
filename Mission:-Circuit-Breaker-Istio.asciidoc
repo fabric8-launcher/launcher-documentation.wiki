@@ -1,8 +1,6 @@
 = ISTIO Circuit Breaker Mission
 :toc:
 
-WARNING: This page is a WIP, pending finalization of changes to the original link:https://docs.google.com/document/d/1B1i6ft13LDGqwzRQHeKP07QENnkQAdlWRU6EQzIp-ak/edit#[Google Document].
-
 [options="header"]
 |===
 |Group | Owner
@@ -40,13 +38,24 @@ Circuit breaking to protect sensitive services in a microservice application aga
 
 == Prerequisites
 
-* The initial Circuit Breaker booster application is deployed.
+* The Circuit Breaker booster application is deployed.
 * Istio is configured on the target cluster.
 * Initially, no Istio rule is applied to the application.
 
 
 == Use Case
-Since the Istio's Circuit Breaker works significantly differently from the Hystrix's one, we modified the application to make it more demonstrable. The application still invokes the `greeting` service which in turns calls the `name` service. However, the user interface is now configured to trigger concurrent calls to the `name` service. The user can change the number of concurrent calls using an input field from 1 to 20, 10 being the default. Instead of a single invocation, the application now present two buttons to start continuous calls using the configured concurrency level to the `greeting` service and stop them, respectively. The output of calls has been changed to show which "thread" performed the concurrent calls. This is also highlighted using colors for each "thread". Of note, we also removed the ability to fail the `name` service since this functionality is not used in this mission. We also removed the display of the state of the Circuit Breaker since Istio currently doesn't provide a definitive way to query it and it can only be inferred from the returned error code. The idea is then to demonstrate how enabling / changing the Istio's Circuit Breaker configuration impacts the application without having to modify or redeploy it.
+
+As the Istio's circuit breaker works significantly differently from the Hystrix's one, we decided to modify the application that was used to demonstrate Hystrix's circuit breaker to make Istio's circuit breaker more easily demonstrated. The application still invokes the `greeting` service which in turns calls the `name` service (one call to `greeting` equates to one call to `name`). The user journey is however slightly different since the triggering of the circuit breaker now involves generating load on the `name` service (via the `greeting` service) as opposed to purposefully failing it. The idea is then to demonstrate how enabling / changing the Istio's Circuit Breaker configuration impacts the application without having to modify or redeploy it.
+
+To this end, the user interface is now configured to trigger up to 20 concurrent calls to the `name` service. The user can change the number of concurrent calls using an input field from 1 to 20, 10 being the default. 
+
+Moreover, in order to make observation easier, the application will be calling `greeting` using the configured concurrency level to the `greeting` service until instructed to stop. This behavior is controlled by 2 buttons: one to start calling `greeting` and another one to stop. Additionally, call result output has been changed to show which "thread" performed the concurrent calls, further highlighted by using a color background for each "thread". Simple statistics about the number of calls that went through, the number of failed calls (i.e. blocked by the circuit breaker) and their ratio, have also been added. Finally, since the `name` service responds quite quickly to calls, a checkbox has also been added to let the user artificially slow it down in order to increase concurrency (if the `name` service replies too fast, then contention for it is reduced thereby limiting the need for the circuit breaker to trip).
+
+We removed the following bits that are not useful/effective anymore with this new scenario: 
+* UI and API to fail the `name` service,
+* display of the circuit breaker state since Istio currently doesn't provide a definitive way to query it and inferring it from the returned error code proved unreliable. 
+
+We now detail the steps in the user journey, below.
 
 === No Istio configuration: normal interaction with the booster
 
@@ -58,7 +67,7 @@ The initial configuration allows 100 concurrent connections to the name service.
 
 === Restrictive Istio configuration
 
-The operator changes the Istio CB configuration so that the configuration now only allows 1 concurrent connections. Instead of seeing all the calls go through, we now observe fallback messages, which should also be highlighted in an obvious way. Additionally, statistics about number successful vs. failed calls should be computed and displayed to explain the "statistical" nature of the Istio Circuit Breaker.
+The operator changes the Istio CB configuration so that the configuration now only allows 1 concurrent connections. Instead of seeing all the calls go through, we now observe fallback messages, which should also be highlighted in an obvious way. Additionally, statistics about number successful vs. failed calls should be computed and displayed to explain the "statistical" nature of the Istio Circuit Breaker. Setting the concurrent level to 1 should also show that all calls go through as expected. Increasing the concurrency level should show an elevated number of requests failing.
 
 
 == Acceptance Criteria
