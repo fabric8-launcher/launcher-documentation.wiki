@@ -16,9 +16,7 @@
 
 == Description
 This mission showcases how Istio can be used to implement the Circuit Breaker architectural pattern. Indeed, deploying the application in an Istio service mesh allows for some cross-cutting,
-application-wide concerns, such as introducing the Circuit Breaker pattern to protect some of the services that comprise the application, to be moved outside of the application itself. We will demonstrate this functionality by leaving the original application untouched and rather configure Istio to trip the Circuit Breaker when needed.
-
-The intent of this mission, thus, is to only add Istio configuration and procedure steps to demonstrate how Istio’s Circuit Breaker functionality operates without changes to the application. Since the original booster is unchanged, most of the original functionality (apart the functionality designed to trigger the original Circuit Breaker implementation) will be preserved.
+application-wide concerns, such as introducing the Circuit Breaker pattern to protect some of the services that comprise the application, to be moved outside of the application itself. We will demonstrate this functionality by showing how the Istio can be activated using only configuration files, without modifying the application.
 
 == User Problem
 See the link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Circuit-Breaker[Circuit Breaker Mission wiki page] for and in depth user problem description.
@@ -34,7 +32,6 @@ Circuit breaking to protect sensitive services in a microservice application aga
 * Fault tolerance
 * Disaster recovery
 * High availability
-* link:http://blog.christianposta.com/microservices/comparing-envoy-and-istio-circuit-breaking-with-netflix-hystrix/[Comparison between the Netflix Hystrix OSS Circuit Breaker and Istio Circuit Breaker implementations.]
 
 == Prerequisites
 
@@ -45,11 +42,13 @@ Circuit breaking to protect sensitive services in a microservice application aga
 
 == Use Case
 
-As the Istio's circuit breaker works significantly differently from the Hystrix's one, we decided to modify the application that was used to demonstrate Hystrix's circuit breaker to make Istio's circuit breaker more easily demonstrated. The application still invokes the `greeting` service which in turns calls the `name` service (one call to `greeting` equates to one call to `name`). The user journey is however slightly different since the triggering of the circuit breaker now involves generating load on the `name` service (via the `greeting` service) as opposed to purposefully failing it. The idea is then to demonstrate how enabling / changing the Istio's Circuit Breaker configuration impacts the application without having to modify or redeploy it.
+While we originally intended to compare Istio's and Hystrix' Circuit Breaker using the same application, it turned out that this isn't easily feasible because Istio's approach to circuit breaking is more targeted towards larger deployments and works in a more fuzzy way than Hystrix. While Hystrix can easily protect a single instance of a service, able to interrupt completely all calls to a given instance, Istio's Circuit Breaker is more concerned with managing the overall health of a pool of service instances and works closely with the load balancer. Thus, the approach taken with the original Circuit Breaker mission doesn't work with Istio because the mesh goes into panic mode when all instances (in the original scenario, only one, really) of the target service become unhealthy. See link:http://blog.christianposta.com/microservices/comparing-envoy-and-istio-circuit-breaking-with-netflix-hystrix/[Christian Posta's comparison between the Netflix Hystrix OSS Circuit Breaker and Istio Circuit Breaker implementations] for more details. 
+
+We therefore decided to modify the application that was used to demonstrate Hystrix's circuit breaker to make Istio's circuit breaker more easily demonstrated. The application still invokes the `greeting` service which in turns calls the `name` service (one call to `greeting` equates to one call to `name`). The user journey is however slightly different since the triggering of the circuit breaker now involves generating load on the `name` service (via the `greeting` service) as opposed to purposefully failing it. The idea is then to demonstrate how enabling / changing the Istio's Circuit Breaker configuration impacts the application without having to modify or redeploy it.
 
 To this end, the user interface is now configured to trigger up to 20 concurrent calls to the `name` service. The user can change the number of concurrent calls using an input field from 1 to 20, 10 being the default. 
 
-Moreover, in order to make observation easier, the application will be calling `greeting` using the configured concurrency level to the `greeting` service until instructed to stop. This behavior is controlled by 2 buttons: one to start calling `greeting` and another one to stop. Additionally, call result output has been changed to show which "thread" performed the concurrent calls, further highlighted by using a color background for each "thread". Simple statistics about the number of calls that went through, the number of failed calls (i.e. blocked by the circuit breaker) and their ratio, have also been added. Finally, since the `name` service responds quite quickly to calls, a checkbox has also been added to let the user artificially slow it down in order to increase concurrency (if the `name` service replies too fast, then contention for it is reduced thereby limiting the need for the circuit breaker to trip).
+Moreover, in order to make observation easier, the application will be calling `greeting` using the configured concurrency level until instructed to stop. This behavior is controlled by 2 buttons: one to start calling `greeting` and another one to stop. Additionally, call result output has been changed to show which "thread" performed the concurrent calls, further highlighted by using a color background for each "thread". Simple statistics about the number of calls that went through, the number of failed calls (i.e. blocked by the circuit breaker) and their ratio, have also been added. Finally, since the `name` service responds quite quickly to calls, a checkbox has also been added to let the user artificially slow it down in order to increase concurrency (if the `name` service replies too fast, then contention for it is reduced thereby limiting the need for the circuit breaker to trip).
 
 We removed the following bits that are not useful/effective anymore with this new scenario: 
 * UI and API to fail the `name` service,
