@@ -56,7 +56,7 @@ link:https://github.com/snowdrop/spring-boot-istio-tls-booster[Example Spring Bo
 
 == Use Cases
 
-Before starting the scenarios deploy the services with FMP or S2I.
+Before starting the scenarios, deploy the services with FMP or S2I.
 
 === Scenario #1. Mutual TLS
 This scenario demonstrates a mutual transport level security between the services.
