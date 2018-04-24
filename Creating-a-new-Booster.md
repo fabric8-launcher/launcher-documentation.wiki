@@ -2,7 +2,7 @@ Steps to create a new booster
 
 ### Implement a Mission in your target runtime as a new "Booster":
 
-  https://github.com/openshiftio/appdev-documentation/wiki
+  https://github.com/fabric8-launcher/launcher-documentation/wiki
 
 This can be in any public GitHub repo.
 
@@ -18,8 +18,8 @@ Example:
 
 ### Add the Booster repo into the Catalog.  Example:
 
-  https://github.com/openshiftio/booster-catalog/blob/master/health-check/vert.x/vertx-health-check-booster.yaml
+  https://github.com/fabric8-launcher/launcher-booster-catalog/blob/master/vert.x/community/health-check/booster.yaml
 
-### If it's a new Mission or runtime, change `metadata.json` to contain a human-readable name for your new mission/runtime
+### If it's a new Mission or runtime, change `metadata.yaml` to contain a human-readable name for your new mission/runtime
 
-https://github.com/openshiftio/booster-catalog/blob/master/metadata.json
+https://github.com/fabric8-launcher/launcher-booster-catalog/blob/master/metadata.yaml
