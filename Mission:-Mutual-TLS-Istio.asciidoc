@@ -56,10 +56,11 @@ link:https://github.com/snowdrop/spring-boot-istio-tls-booster[Example Spring Bo
 
 == Use Cases
 
+Before starting the scenarios deploy the services with FMP or S2I.
+
 === Scenario #1. Mutual TLS
 This scenario demonstrates a mutual transport level security between the services.
 
-. Deploy the services with FMP or S2I
 . Open booster’s web page via Istio ingress route.
   .. `echo http://$(oc get route istio-ingress -o jsonpath='{.spec.host}{"\n"}' -n istio-system)/`
 . Click "Invoke" button. You should see "Hello, World!" message in a result box.
@@ -68,11 +69,12 @@ This scenario demonstrates a mutual transport level security between the service
 . Open booster's web page via greeting service's route. We cannot access it via Istio ingress any more, because this service is no longer part of the service mesh.
   .. `echo http://$(oc get route <greeting route name> -o jsonpath='{.spec.host}{"\n"}' -n istio-mutual-tls)/`
 . Greeting service invocation will fail with a reset connection, because the greeting service has to be inside a service mesh in order to access the name service.
+. Cleanup by setting `sidecar.istio.io/inject` values to true
+  .. `oc edit deploymentconfigs/<greeting deployment name>`
 
 === Scenario #2. Access control
 This scenario demonstrates access control when using mutual TLS.
 
-. Deploy the services with FMP or S2I
 . Open booster’s web page via Istio ingress route.
   .. `echo http://$(oc get route istio-ingress -o jsonpath='{.spec.host}{"\n"}' -n istio-system)/`
 . Click "Invoke" button. You should see "Hello, World!" message in a result box.
@@ -82,11 +84,12 @@ This scenario demonstrates access control when using mutual TLS.
 . Now configure Istio Mixer to only allow requests to a name service from a greeting service with an `sa-greeting` service account. This rule works in the same way as the previous one, just has a different matcher.
   .. `oc apply -f rules/require-service-account-and-label.yml`
 . Click 'Invoke' button. You should see "Hello, World!" message. This requests chain works, because greeting service is deployed with a service account `sa-greeting`.
+. Cleanup
+  .. `oc delete -f rules/require-service-account-and-label.yml`
 
 === Scenario #3. Role based access control
 This scenario demonstrates Istio’s RBAC feature where specific service roles are configured to access greeting and name services.
 
-. Deploy the services with FMP or S2I
 . Open booster’s web page via Istio ingress route.
   .. `echo http://$(oc get route istio-ingress -o jsonpath='{.spec.host}{"\n"}' -n istio-system)/`
 . Click "Invoke" button. You should see "Hello, World!" message in a result box.
@@ -99,6 +102,10 @@ This scenario demonstrates Istio’s RBAC feature where specific service roles a
 . Allow greeting service to access the name service. `rules/name-rbac.yml` creates a `name-viewer` role able to execute GET requests on a name service and binds it to a `cluster.local/ns/istio-mutual-tls/sa/sa-greeting` user, which is used by a greeting service.
   .. `oc create -f rules/name-rbac.yml`
 . Click "Invoke" button. You should see "Hello, World!" message in a result box.
+. Cleanup
+  .. `oc delete -f rules/name-rbac.yml`
+  .. `oc delete -f rules/greeting-rbac.yml`
+  .. `oc delete -f rules/enable-rbac.yml`
 
 == Acceptance Criteria
 
