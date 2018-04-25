@@ -54,11 +54,11 @@ The reason each application in the service-mesh needs to be instrumented for Dis
 
 == Booster Application
 
-A dual-module application with a web page and a `greeting` service in one deployment and a `cutename` service in another deployment.
+A dual-module application with a web page and a `greeting` service in one deployment and a `cute-name` service in another deployment.
 
 `Name` service returns a random, name string.
 
-`Greeting` service first gets a name from the `cutename` service and then returns a greeting message string - "Hello, ${name}!".
+`Greeting` service first gets a name from the `cute-name` service and then returns a greeting message string - "Hello, ${name}!".
 
 Web page has a mission description, a button and a result field. The buttons trigger a REST call to the `greeting` which results in the result field being updated with result of the HTTP call.
 
