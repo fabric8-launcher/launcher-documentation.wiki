@@ -42,9 +42,19 @@ At the very least, instrumentation consists of propagating the proper HTTP heade
 There are two options here:
 
 . Manual instrumentation where the developer of each service needs to take care to propagate the HTTP headers to all downstream calls
-. Use a library to auto-magically perform the instrumentation
+. Use a library to automatically perform the instrumentation
 
 The reason each application in the service-mesh needs to be instrumented for Distributed Tracing, is that in order to properly determine the relation between services (which service called which - or more formally what the nodes of the call DAG are), special metadata needs to propagated through each HTTP call, from the beginning of the life cycle of an incoming to request to the moment that the request is served to the external client.
+
+==== Manual vs Automatic instrumentation
+
+Manual instrumentation has the advantage that no extra dependencies need to be packaged with the code in order to get proper instrumentation to work.
+However it places the burden passing the necessary HTTP headers squarely on the developers shoulders. This can potentially make the code that performs service to service HTTP calls look ugly while more importantly incurring a high probability of such manual instrumentation being forgotten when a developer implements it, or tracing-specific bugs being introduced.
+
+Automatic instrumentation means that the developer need not worry about passing the necessary tracing HTTP headers in every service call, since the library that performs the instrumentation takes care of such operations.
+It does mean however that an extra library needs to be packaged with the application to have tracing working properly.
+
+This booster showcases the second option, although utilizing the first one is only a matter of making some trivial changes to the booster code.
 
 === Booster Prerequisites
 
