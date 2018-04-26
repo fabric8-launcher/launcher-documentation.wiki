@@ -142,16 +142,14 @@ Can Istio configuration be updated at runtime?
 Can we dynamically update Istio configuration from the application/Pod space/environment (e.g. from within the application itself)?
 
 == Approval
+Pending:
+
+* Scrub of A/B grammars and reposition user problem to reflect that Istio is unopinionated when it comes to routing.  A/B, Blue/green, and canary are deployment scenarios which build atop these fundamentals.
+
 |=======
-|PM|https://github.com/<username>[Name]|&#x2610;
-|DevExp|https://github.com/<username>[Name]|&#x2610;
-|Vert.x|https://github.com/<usernname>[Name]|&#x2610;
-|WildFly Swarm|https://github.com/<username>[Name]|&#x2610;
-|Spring Boot|https://github.com/<username>[Name]|&#x2610;
-|Node.js|https://github.com/<username>[Name]|&#x2610;
-|QE|https://github.com/<username>[Name]|&#x2610;
-|Docs|https://github.com/<username>[Name]|&#x2610;
-|Architect|https://github.com/<username>[Name]|&#x2610;
+|Spring Boot|&#x2611;
+|Swarm|&#x2611;
+|DevExp|&#x2611;
 |=======
 
 // unchecked = &#x2610;
