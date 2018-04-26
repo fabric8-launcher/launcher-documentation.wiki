@@ -95,7 +95,7 @@ image::https://raw.githubusercontent.com/snowdrop/spring-boot-istio-distributed-
 Pending correction of the traces image
 
 |=======
-|Spring Boot|&#x2610;
-|Swarm|&#x2610;
+|Spring Boot|&#x2611;
+|Swarm|&#x2611;
 |DevExp|&#x2611;
 |=======
