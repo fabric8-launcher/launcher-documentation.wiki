@@ -27,13 +27,11 @@ In a microservice topology, not all services are intended to be invoked over the
 * Security
 * Istio
 * Mutual TLS
-* RBAC
 
 === Related concepts from Istio documentation:
 
 * link:https://istio.io/docs/tasks/security[Security]
 * link:https://istio.io/docs/concepts/security/mutual-tls.html[Mutual TLS]
-* link:https://istio.io/docs/concepts/security/rbac.html[RBAC]
 
 == Prerequisites
 
@@ -87,26 +85,6 @@ This scenario demonstrates access control when using mutual TLS.
 . Cleanup
   .. `oc delete -f rules/require-service-account-and-label.yml`
 
-=== Scenario #3. Role based access control
-This scenario demonstrates Istio’s RBAC feature where specific service roles are configured to access greeting and name services.
-
-. Open booster’s web page via Istio ingress route.
-  .. `echo http://$(oc get route istio-ingress -o jsonpath='{.spec.host}{"\n"}' -n istio-system)/`
-. Click "Invoke" button. You should see "Hello, World!" message in a result box.
-. Enable RBAC. `rules/enable-rbac.yml` configures RBAC checks for `istio-mutual-tls` namespace with 5s cache.
-  .. `oc create -f rules/enable-rbac.yml`
-. Since there are no access rules configured yet, all requests (including the web page) will fail with a RBAC error.
-. Allow public access to the greeting web page and service. `rules/greeting-rbac.yml` creates a `greeting-viewer` role able to execute GET requests on a greeting service and binds it to a "*" user, which means that everybody can access it.
-  .. `oc create -f rules/greeting-rbac.yml`
-. Now web page will be accessible, but greeting service will still fail with a 403 error. It is because any access to the name service is still forbidden.
-. Allow greeting service to access the name service. `rules/name-rbac.yml` creates a `name-viewer` role able to execute GET requests on a name service and binds it to a `cluster.local/ns/istio-mutual-tls/sa/sa-greeting` user, which is used by a greeting service.
-  .. `oc create -f rules/name-rbac.yml`
-. Click "Invoke" button. You should see "Hello, World!" message in a result box.
-. Cleanup
-  .. `oc delete -f rules/name-rbac.yml`
-  .. `oc delete -f rules/greeting-rbac.yml`
-  .. `oc delete -f rules/enable-rbac.yml`
-
 == Acceptance Criteria
 
 . Booster’s web page contains mission description.
@@ -120,17 +98,6 @@ This scenario demonstrates Istio’s RBAC feature where specific service roles a
         ... "Invoke" click returns an error.
     .. `rule/require-service-account-and-label.yml` enabled
         ... "Invoke" click returns "Hello, World!".
-. RBAC acceptance criteria
-    .. With enabled RBAC but no service roles
-        ... Web page access fails with RBAC error.
-        ... `/api/greeting` request fails with RBAC error.
-        ... `/api/name` request fails with RBAC error.
-    .. With enabled RBAC and greeting-viewer role
-        ... Web page can be accessed.
-        ... "Invoke" click returns a 403 error.
-    .. With enabled RBAC, greeting-viewer and name-viewer roles
-        ... Web page can be accessed.
-        ... "Invoke" click returns “Hello, World!”.
 
 === Vert.x-specific Acceptance Criteria
 
@@ -161,7 +128,6 @@ To be checked:
 Pending:
 
 * Update of the name to reflect ACL / Mutual TLS
-* Remove Scenario 3 and scope down
 
 |=======
 |Spring Boot|&#x2611;
