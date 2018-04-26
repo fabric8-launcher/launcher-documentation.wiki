@@ -159,6 +159,7 @@ To be checked:
 
 == Approval
 Pending:
+
 * Update of the name to reflect ACL / Mutual TLS
 * Remove Scenario 3 and scope down
 
