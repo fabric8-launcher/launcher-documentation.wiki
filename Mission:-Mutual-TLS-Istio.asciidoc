@@ -158,16 +158,14 @@ To be checked:
 * How we can exclude a pod from TLS and enable it after
 
 == Approval
+Pending:
+* Update of the name to reflect ACL / Mutual TLS
+* Remove Scenario 3 and scope down
+
 |=======
-|PM|https://github.com/<username>[Name]|&#x2610;
-|DevExp|https://github.com/<username>[Name]|&#x2610;
-|Vert.x|https://github.com/<usernname>[Name]|&#x2610;
-|WildFly Swarm|https://github.com/<username>[Name]|&#x2610;
-|Spring Boot|https://github.com/<username>[Name]|&#x2610;
-|Node.js|https://github.com/<username>[Name]|&#x2610;
-|QE|https://github.com/<username>[Name]|&#x2610;
-|Docs|https://github.com/<username>[Name]|&#x2610;
-|Architect|https://github.com/<username>[Name]|&#x2610;
+|Spring Boot|&#x2611;
+|Swarm|&#x2611;
+|DevExp|&#x2611;
 |=======
 
 // unchecked = &#x2610;
