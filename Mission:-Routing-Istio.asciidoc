@@ -18,6 +18,7 @@
 This mission showcases using Istio's dynamic traffic routing capabilities with a set of example applications designed to simulate a real-world scenario.
 
 The primary objectives are:
+
  * Deploy a client UI application (client-service-consumer) and a load-balanced service (my-service) with two pods running different implementations (versions): service-a, and service-b.
  * Demonstrate creation of an Istio Ingress rule to expose the client UI.
  * Demonstrate that pods are load-balanced with equal weights by default, using OpenShift's default service clustering mechanism.
