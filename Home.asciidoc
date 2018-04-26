@@ -11,9 +11,9 @@ Welcome to the documentation wiki!
 |105: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Documentation-Site[Documentation Site] | Maintenance|In Maintenance|In Maintenance|In Maintenance|In Maintenance
 |106: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Circuit-Breaker[Circuit Breaker]|Under Development|Released| Released | Released     | Released
 |107: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Cache[Cache]|Blocking under Mission finalization|Blocking under Mission finalization|Released|Released|Blocking under Mission finalization
-|108: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Mutual-TLS-Istio[ISTIO Security]|Blocking under Mission finalization|Blocking under Mission finalization|In Development|In Development|Blocking under Mission finalization
-|109: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/ISTIO-Distributed-Tracing-Mission[ISTIO Distributed Tracing]|Ready for Developer|Blocking under Mission finalization|In Development|In Development|Blocking under Mission finalization
-|110: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Circuit-Breaker-Istio[ISTIO Circuit Breaker]|Ready for Developer|Blocking under Mission finalization|In Development|In Development|Blocking under Mission finalization
+|108: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Istio-Security[ISTIO Security]|Under Development|Blocking under Mission finalization|In Development|In Development|Blocking under Mission finalization
+|109: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/ISTIO-Distributed-Tracing-Mission[ISTIO Distributed Tracing]|Under Development|Blocking under Mission finalization|In Development|In Development|Blocking under Mission finalization
+|110: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Circuit-Breaker-Istio[ISTIO Circuit Breaker]|Under Development|Blocking under Mission finalization|In Development|In Development|Blocking under Mission finalization
 |200: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/AMQ-Scalable-Task-Processing-Mission[AMQ Scalable Task Processing]|Blocking under Mission finalization|Blocking under Mission finalization|Blocking under Mission finalization|Blocking under Mission finalization|Blocking under Mission finalization
 |====================================================================
 
