@@ -1,10 +1,10 @@
-= ISTIO Mutual TLS mission
+= ISTIO Security mission
 :toc:
 
 [options="header"]
 |=== 
 |ID | Short Name
-|`108` | `istio-mutual-tls`
+|`108` | `istio-security`
 |===
 
 [options="header"]
@@ -50,7 +50,7 @@ A dual-module application with a web page and a `greeting` service in one deploy
 
 Web page has a mission description and a button with a result field. Buttons trigger a REST call to the `greeting` service and displays whatever is returned in the result field.
 
-link:https://github.com/snowdrop/spring-boot-istio-tls-booster[Example Spring Boot implementation]
+link:https://github.com/snowdrop/spring-boot-istio-security-booster[Example Spring Boot implementation]
 
 == Use Cases
 
@@ -65,7 +65,7 @@ This scenario demonstrates a mutual transport level security between the service
 . Modify greeting service's deployment to not inject Istio sidecar. Do that by setting all `sidecar.istio.io/inject` annotation values to `false` in the greeting service's deployment configuration.
   .. `oc edit deploymentconfigs/<greeting deployment name>`
 . Open booster's web page via greeting service's route. We cannot access it via Istio ingress any more, because this service is no longer part of the service mesh.
-  .. `echo http://$(oc get route <greeting route name> -o jsonpath='{.spec.host}{"\n"}' -n istio-mutual-tls)/`
+  .. `echo http://$(oc get route <greeting route name> -o jsonpath='{.spec.host}{"\n"}' -n istio-security)/`
 . Greeting service invocation will fail with a reset connection, because the greeting service has to be inside a service mesh in order to access the name service.
 . Cleanup by setting `sidecar.istio.io/inject` values to true
   .. `oc edit deploymentconfigs/<greeting deployment name>`
@@ -125,9 +125,6 @@ To be checked:
 * How we can exclude a pod from TLS and enable it after
 
 == Approval
-Pending:
-
-* Update of the name to reflect ACL / Mutual TLS
 
 |=======
 |Spring Boot|&#x2611;
