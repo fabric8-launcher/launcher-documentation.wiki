@@ -62,15 +62,6 @@ A/B testing is another example where A/B deployments and dynamic traffic routing
 == Use Case
 //add numbered list formatting
 
-First, create a new project on the cluster instance and grant service account privileges enabling its pods to access features not available to normal (restricted) pods. Then ensure that the istio-ingress service has been exposed --- this enables us to access our applications via the Istio system, and is the first step to using Istio in any project with externally facing services.
-
-```bash
-oc new-project demo-istio
-oc adm policy add-scc-to-user privileged -z default -n demo-istio
-oc label namespace demo-istio istio-injection=enabled
-oc expose svc istio-ingress -n istio-system
-```
-
 ### Build locally using Fabric8 Maven Plugin
 
 Next, build and deploy the application using the Fabric8 Maven Plugin (FMP). Configuration for the FMP may be found both in pom.xml and `src/main/fabric8` files/folders. This configuration is used to define service names and deployments that control how pods are labeled/versioned on the OpenShift cluster. Labels and versions are key concepts for creating A/B testing or multi-versioned pods in a service.
