@@ -54,7 +54,7 @@ We removed the following bits that are not useful/effective anymore with this ne
 * UI and API to fail the `name` service,
 * display of the circuit breaker state since Istio currently doesn't provide a definitive way to query it and inferring it from the returned error code proved unreliable. 
 
-We now detail the steps in the user journey, below.
+We now detail the steps in the user journey, below. More details on each steps can be found in the link:https://github.com/snowdrop/spring-boot-istio-circuit-breaker-booster/blob/master/README.md[booster's README].
 
 === No Istio configuration: normal interaction with the booster
 
