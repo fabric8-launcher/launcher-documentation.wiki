@@ -80,9 +80,6 @@ The operator changes the Istio CB configuration so that the configuration now on
 
 
 == Approval
-Pending:
-
-* 
 
 |=======
 |Spring Boot|&#x2611;
