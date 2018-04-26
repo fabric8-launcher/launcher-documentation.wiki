@@ -27,10 +27,6 @@ We will demonstrate an A/B route, where a consumer is given access to either Ser
 
 link:https://github.com/redhat-developer-demos/istio-tutorial#smart-routing-based-on-user-agent-header-canary-deployment[Example]
 
-// add link from original Gdoc
-Doc : Christian's blog comparing a/b and blue/green
-
-
 == User Problem
 In a microservice topology (MST), a/b type deployments are useful for managing and mitigating a number of scenarios.
 
