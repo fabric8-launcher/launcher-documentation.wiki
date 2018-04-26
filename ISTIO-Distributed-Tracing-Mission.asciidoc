@@ -89,13 +89,4 @@ link:https://github.com/snowdrop/spring-boot-istio-distributed-tracing-booster[E
 
 The user should see a traces looking like the following image:
 
-image::https://raw.githubusercontent.com/snowdrop/spring-boot-istio-distributed-tracing-booster/master/greeting-service/src/main/resources/static/traces.jpg[traces]
-
-== Approval
-Pending correction of the traces image
-
-|=======
-|Spring Boot|&#x2611;
-|Swarm|&#x2611;
-|DevExp|&#x2611;
-|=======
+image::https://raw.githubusercontent.com/snowdrop/spring-boot-istio-distributed-tracing-booster/master/spring-boot-istio-distributed-tracing-greeting-service/src/main/resources/static/traces.jpg[traces]
