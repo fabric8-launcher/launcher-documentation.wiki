@@ -66,7 +66,7 @@ This booster showcases the second option, although utilizing the first one is on
 
 A dual-module application with a web page and a `greeting` service in one deployment and a `cute-name` service in another deployment.
 
-`Name` service returns a random, name string.
+`cute-name` service returns a random, name string.
 
 `Greeting` service first gets a name from the `cute-name` service and then returns a greeting message string - "Hello, ${name}!".
 
