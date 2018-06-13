@@ -2,31 +2,24 @@ Welcome to the documentation wiki!
 
 [options="header"]
 |====================================================================
-|Mission          |Status      |Vert.x Status     |Spring Boot Status     |WildFly Swarm Status     |Node.js Status
-|100: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-HTTP-API[HTTP API] | Maintenance | Released | Released | Released     | Released
-|101: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Relational-Database-Backend[Relational Database Backend]  | Maintenance | Released | Released | Released     | Released
-|102: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-ConfigMap[ConfigMap]| Maintenance | Released| Released | Released     | Released
-|103: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Secured-HTTP-API[Secured HTTP API] |Under Development|In Development| Released | Released     | Released
-|104: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Health-Check[Health Check]| Maintenance | Released| Released | Released     | Released
-|105: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Documentation-Site[Documentation Site] | Maintenance|In Maintenance|In Maintenance|In Maintenance|In Maintenance
-|106: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Circuit-Breaker[Circuit Breaker]|Under Development|Released| Released | Released     | Released
-|107: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Cache[Cache]|Blocking under Mission finalization|Released|Released|Released|Blocking under Mission finalization
-|108: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Istio-Security[ISTIO Security]|Under Development|Blocking under Mission finalization|In Development|Released|Blocking under Mission finalization
-|109: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/ISTIO-Distributed-Tracing-Mission[ISTIO Distributed Tracing]|Under Development|Blocking under Mission finalization|In Development|Released|Blocking under Mission finalization
-|110: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Circuit-Breaker-Istio[ISTIO Circuit Breaker]|Under Development|Blocking under Mission finalization|In Development|In Development|Blocking under Mission finalization
-|111: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Routing-Istio[ISTIO Routing]|Under Development|Blocking under Mission finalization|In Development|Released|Blocking under Mission finalization
-|200: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/AMQ-Scalable-Task-Processing-Mission[AMQ Scalable Task Processing]|Blocking under Mission finalization|Blocking under Mission finalization|Blocking under Mission finalization|Blocking under Mission finalization|Blocking under Mission finalization
+|Mission          |Status     
+|100: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-HTTP-API[HTTP API] | Maintenance 
+|101: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Relational-Database-Backend[Relational Database Backend]  | Maintenance
+|102: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-ConfigMap[ConfigMap]| Maintenance
+|103: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Secured-HTTP-API[Secured HTTP API] |Under Development
+|104: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Health-Check[Health Check]| Maintenance 
+|105: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Documentation-Site[Documentation Site] | Maintenance
+|106: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Circuit-Breaker[Circuit Breaker]|Maintenance
+|107: link:https://github.com/openshiftio/appdev-documentation/wiki/Mission:-Cache[Cache]|Maintenance
+|108: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Istio-Security[Istio Security]|Maintenance
+|109: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/ISTIO-Distributed-Tracing-Mission[Istio Distributed Tracing]|Maintenance
+|110: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Circuit-Breaker-Istio[Istio Circuit Breaker]|Maintenance
+|111: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/Mission:-Routing-Istio[Istio Routing]|Maintenance
+|200: link:https://github.com/fabric8-launcher/launcher-documentation/wiki/AMQ-Scalable-Task-Processing-Mission[AMQ Scalable Task Processing]|Under development
 |====================================================================
 
 
 .Status
-* Blocking under Mission finalization
-* Ready for Developer
+* Proposed
 * Under Development
-* Ready for QE
 * Maintenance
-
-.Runtime Status
-* In Development
-* Released
-* In Maintenance
