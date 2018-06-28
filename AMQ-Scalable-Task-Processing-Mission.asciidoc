@@ -1,4 +1,4 @@
-= Scalable Task Processing Using a Shared Work Queue
+= Messaging Work Queue Mission
 
 :toc:
 
