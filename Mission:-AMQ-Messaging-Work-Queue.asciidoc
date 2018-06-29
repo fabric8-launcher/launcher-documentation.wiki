@@ -1,4 +1,4 @@
-= Messaging Work Queue Mission
+= Messaging Work Queue
 
 :toc:
 
