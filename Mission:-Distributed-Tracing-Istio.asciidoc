@@ -1,3 +1,5 @@
+# *lthon: THIS PAGE IS (MOST LIKELY) A BAD DUPLICATE AND SHOULD BE REMOVED, THE CORRECT ONE IS HERE: https://github.com/fabric8-launcher/launcher-documentation/wiki/ISTIO-Distributed-Tracing-Mission*
+
 = ISTIO Distributed Tracing Mission
 :toc:
 
