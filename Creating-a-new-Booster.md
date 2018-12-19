@@ -10,12 +10,6 @@ This can be in any public GitHub repo.
 
   https://github.com/openshiftio-vertx-boosters/vertx-health-checks-booster/tree/master/.openshiftio
 
-### Set a Jenkinsfile for the Booster which runs the build and deployment (and test).  
-
-Example:
-
-  https://github.com/openshiftio-vertx-boosters/vertx-health-checks-booster/blob/master/Jenkinsfile
-
 ### Add the Booster repo into the Catalog.  Example:
 
   https://github.com/fabric8-launcher/launcher-booster-catalog/blob/master/vert.x/community/health-check/booster.yaml
